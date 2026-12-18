@@ -1,7 +1,7 @@
 /* SUCOF Fashion 3D viewer: tiny WebGL renderer for MakeHuman (CC0) meshes */
 var MHV=(function(){
 var VS='attribute vec3 aP,aN,aR;attribute vec2 aT;attribute float aK;uniform mat4 uM,uPV;uniform float uOff;varying vec3 vP,vN,vR,vO;varying vec2 vT;varying float vK;void main(){vO=aN;vec4 w=uM*vec4(aP+aN*uOff,1.);vP=w.xyz;vN=mat3(uM)*aN;vT=aT;vR=aR;vK=aK;gl_Position=uPV*w;}';
-var FS=['precision highp float;varying vec3 vP,vN,vR,vO;varying vec2 vT;varying float vK;uniform sampler2D uTex;uniform vec3 uTint,uCam,uCloth;uniform float uKind,uHasTex,uGloss,uGray,uPat;uniform vec3 uPatC;uniform vec4 uDF,uDFP,uDB,uDBP,uDF2,uDF2P;',
+var FS=['precision highp float;varying vec3 vP,vN,vR,vO;varying vec2 vT;varying float vK;uniform sampler2D uTex;uniform vec3 uTint,uCam,uCloth;uniform float uKind,uHasTex,uGloss,uGray,uPat;uniform vec3 uPatC;uniform vec4 uDF,uDFP,uDB,uDBP,uDF2,uDF2P,uDS,uDSP;uniform sampler2D uTex2;uniform float uHasDet;uniform vec3 uCloth2;uniform vec2 uClip;',
 'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
 'float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}',
 'vec3 pat(vec3 c,vec3 r){float k=uPat;vec2 q=vec2(r.x+r.z*.7,r.y);',
@@ -15,9 +15,10 @@ var FS=['precision highp float;varying vec3 vP,vN,vR,vO;varying vec2 vT;varying 
 ' return c*(.75+.25*smoothstep(.0,.6,abs(sin(atan(r.x,r.z)*40.))));}',
 'vec4 dec(vec4 R,vec4 P,vec2 p){vec2 u=(p-P.xy)/P.zw+.5;if(R.z<=0.||u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec4(0.);return texture2D(uTex,R.xy+u*R.zw);}',
 'vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}',
-'void main(){if(vK<0.)discard;vec4 t=uHasTex>.5?texture2D(uTex,vT):vec4(1.);',
-' if(uKind>1.5){vec3 cc=pat(uCloth,vR);float e=smoothstep(0.,.0025,vK);cc*=.8+.2*e;',
+'void main(){if(vK<0.||vR.y>uClip.y||vR.y<uClip.x)discard;vec4 t=uHasTex>.5?texture2D(uTex,vT):vec4(1.);',
+' if(uKind>1.5){vec3 bc=uCloth;if(uHasDet>.5){float L=dot(texture2D(uTex2,vT).rgb,vec3(.3,.59,.11));float mm=smoothstep(.3,.6,L);bc=mix(uCloth,uCloth2,mm)*mix(.78+.75*L,.82+.2*L,mm);}vec3 cc=pat(bc,vR);float e=smoothstep(0.,.0025,vK);cc*=.8+.2*e;',
 '  float fz=normalize(vO).z;vec4 s=vec4(0.);if(fz>.0)s=dec(uDF,uDFP,vR.xy)*smoothstep(.0,.2,fz);else s=dec(uDB,uDBP,vec2(-vR.x,vR.y))*smoothstep(.0,.2,-fz);cc=mix(cc,pow(s.rgb,vec3(2.2)),s.a);',
+'  float sx=vR.x<0.?-1.:1.,fx=normalize(vO).x*sx;if(fx>.2){s=dec(uDS,uDSP,vec2(uDSP.x-(vR.z-uDSP.x)*sx,vR.y))*smoothstep(.2,.45,fx);cc=mix(cc,pow(s.rgb,vec3(2.2)),s.a);}',
 '  if(fz>.2){s=dec(uDF2,uDF2P,vR.xy)*smoothstep(.2,.45,fz);cc=mix(cc,pow(s.rgb,vec3(2.2)),s.a);}',
 '  t=vec4(pow(cc,vec3(1./2.2)),1.);}',
 ' if(t.a<.04)discard;',
@@ -47,19 +48,19 @@ function init(c){cv=c;gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:tru
  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
  pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  ['aP','aN','aT','aR','aK'].forEach(function(n){L[n]=gl.getAttribLocation(pr,n);});
- ['uM','uPV','uOff','uTex','uTint','uCam','uKind','uHasTex','uGloss','uCloth','uGray','uPat','uPatC','uDF','uDFP','uDB','uDBP','uDF2','uDF2P'].forEach(function(n){L[n]=gl.getUniformLocation(pr,n);});
+ ['uM','uPV','uOff','uTex','uTint','uCam','uKind','uHasTex','uGloss','uCloth','uGray','uPat','uPatC','uDF','uDFP','uDB','uDBP','uDF2','uDF2P','uDS','uDSP','uTex2','uHasDet','uCloth2','uClip'].forEach(function(n){L[n]=gl.getUniformLocation(pr,n);});
  return true;}
 function buf(t,d){var b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b;}
 function load(key,url){return fetch(url).then(function(r){return r.arrayBuffer();}).then(function(ab){var n=new DataView(ab).getUint32(0,true);var h=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,4,n)));var o=4+n,m={};
  Object.keys(h).forEach(function(k){var p=h[k];var R=function(e,isI){if(!e)return null;var t=e[2]||(isI?'u32':'f32'),s=e[3]||1,A;if(t==='f32')return new Float32Array(ab.slice(o+e[0],o+e[0]+e[1]*4));if(t==='u32')return new Uint32Array(ab.slice(o+e[0],o+e[0]+e[1]*4));
   A=t==='i16'?new Int16Array(ab.slice(o+e[0],o+e[0]+e[1]*2)):t==='u8'?new Uint8Array(ab.slice(o+e[0],o+e[0]+e[1])):new Uint16Array(ab.slice(o+e[0],o+e[0]+e[1]*2));if(t==='u16i')return Uint32Array.from(A);var F=new Float32Array(A.length);for(var i=0;i<A.length;i++)F[i]=A[i]*s;return F;};
-  var cpu={seg:R(p.seg),uv:R(p.uv),nrm:R(p.nrm),pos:R(p.pos),idx:R(p.idx,1),rst:R(p.rst)};if(p.nrm&&p.nrm[2]==='i16'){var Nn=cpu.nrm;for(var q=0;q<Nn.length;q+=3){var l=Math.hypot(Nn[q],Nn[q+1],Nn[q+2])||1;Nn[q]/=l;Nn[q+1]/=l;Nn[q+2]/=l;}}m[k]={cpu:cpu,lm:p.lm,rst:cpu.rst?buf(gl.ARRAY_BUFFER,cpu.rst):null,pos:buf(gl.ARRAY_BUFFER,cpu.pos),nrm:buf(gl.ARRAY_BUFFER,cpu.nrm),uv:buf(gl.ARRAY_BUFFER,cpu.uv),idx:buf(gl.ELEMENT_ARRAY_BUFFER,cpu.idx),n:p.idx[1],tex:p.tex};});
+  var cpu={seg:R(p.seg),uv:R(p.uv),nrm:R(p.nrm),pos:R(p.pos),idx:R(p.idx,1),rst:R(p.rst)};if(p.nrm&&p.nrm[2]==='i16'){var Nn=cpu.nrm;for(var q=0;q<Nn.length;q+=3){var l=Math.hypot(Nn[q],Nn[q+1],Nn[q+2])||1;Nn[q]/=l;Nn[q+1]/=l;Nn[q+2]/=l;}}m[k]={cpu:cpu,lm:p.lm,rst:cpu.rst?buf(gl.ARRAY_BUFFER,cpu.rst):null,pos:buf(gl.ARRAY_BUFFER,cpu.pos),nrm:buf(gl.ARRAY_BUFFER,cpu.nrm),uv:buf(gl.ARRAY_BUFFER,cpu.uv),idx:buf(gl.ELEMENT_ARRAY_BUFFER,cpu.idx),n:p.idx[1],tex:p.tex,hide:p.hide};});
  meshes[key]=m;return m;});}
 function tex(url){if(texs[url])return Promise.resolve(texs[url]);return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);texs[url]=t;res(t);};i.onerror=function(){res(null);};i.src=url;});}
 function draw(m,o){var g=null;
  if(m.k){gl.bindBuffer(gl.ARRAY_BUFFER,m.k);gl.enableVertexAttribArray(L.aK);gl.vertexAttribPointer(L.aK,1,gl.FLOAT,false,0,0);}else{gl.disableVertexAttribArray(L.aK);gl.vertexAttrib1f(L.aK,1);}
  if(m.rst){gl.bindBuffer(gl.ARRAY_BUFFER,m.rst);gl.enableVertexAttribArray(L.aR);gl.vertexAttribPointer(L.aR,3,gl.FLOAT,false,0,0);}else{gl.disableVertexAttribArray(L.aR);gl.vertexAttrib3f(L.aR,0,0,0);}
- gl.uniform3fv(L.uCloth,o.cloth||[1,1,1]);gl.uniform1f(L.uGray,o.gray?1:0);gl.uniform1f(L.uPat,o.pat||0);gl.uniform3fv(L.uPatC,o.patC||[0,0,0]);var Z=[0,0,0,0],U=[0,0,1,1];gl.uniform4fv(L.uDF,o.dF?o.dF[0]:Z);gl.uniform4fv(L.uDFP,o.dF?o.dF[1]:U);gl.uniform4fv(L.uDB,o.dB?o.dB[0]:Z);gl.uniform4fv(L.uDBP,o.dB?o.dB[1]:U);gl.uniform4fv(L.uDF2,o.dF2?o.dF2[0]:Z);gl.uniform4fv(L.uDF2P,o.dF2?o.dF2[1]:U);gl.bindBuffer(gl.ARRAY_BUFFER,m.pos);gl.enableVertexAttribArray(L.aP);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,0,0);
+ gl.uniform3fv(L.uCloth,o.cloth||[1,1,1]);gl.uniform1f(L.uGray,o.gray?1:0);gl.uniform1f(L.uPat,o.pat||0);gl.uniform3fv(L.uPatC,o.patC||[0,0,0]);var Z=[0,0,0,0],U=[0,0,1,1];gl.uniform4fv(L.uDF,o.dF?o.dF[0]:Z);gl.uniform4fv(L.uDFP,o.dF?o.dF[1]:U);gl.uniform4fv(L.uDB,o.dB?o.dB[0]:Z);gl.uniform4fv(L.uDBP,o.dB?o.dB[1]:U);gl.uniform4fv(L.uDF2,o.dF2?o.dF2[0]:Z);gl.uniform4fv(L.uDF2P,o.dF2?o.dF2[1]:U);gl.uniform4fv(L.uDS,o.dS?o.dS[0]:Z);gl.uniform4fv(L.uDSP,o.dS?o.dS[1]:U);gl.uniform3fv(L.uCloth2,o.cloth2||o.cloth||[1,1,1]);gl.uniform1f(L.uHasDet,o.det?1:0);gl.uniform2fv(L.uClip,o.clip||[-9,9]);if(o.det){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,o.det);gl.uniform1i(L.uTex2,1);gl.activeTexture(gl.TEXTURE0);}gl.bindBuffer(gl.ARRAY_BUFFER,m.pos);gl.enableVertexAttribArray(L.aP);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,m.nrm);gl.enableVertexAttribArray(L.aN);gl.vertexAttribPointer(L.aN,3,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,m.uv);gl.enableVertexAttribArray(L.aT);gl.vertexAttribPointer(L.aT,2,gl.FLOAT,false,0,0);
  gl.uniform1f(L.uOff,o.off||0);gl.uniform3fv(L.uTint,o.tint||[1,1,1]);gl.uniform1f(L.uKind,o.kind||0);gl.uniform1f(L.uGloss,o.gloss==null?.5:o.gloss);
@@ -104,6 +105,7 @@ function render(list,ang,cam){var W=cv.clientWidth*Math.min(2,window.devicePixel
  gl.depthMask(true);}
 function mk(P,N,I,U,Rr){var u=U?new Float32Array(U):new Float32Array(P.length/3*2);return {rst:buf(gl.ARRAY_BUFFER,new Float32Array(Rr||P)),pos:buf(gl.ARRAY_BUFFER,new Float32Array(P)),nrm:buf(gl.ARRAY_BUFFER,new Float32Array(N)),uv:buf(gl.ARRAY_BUFFER,u),idx:buf(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I)),n:I.length,cpu:{pos:P,idx:I}};}
 function sub(m,keep){var P=m.cpu.pos,I=m.cpu.idx,o=[];for(var i=0;i<I.length;i+=3){var a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3;if(keep((P[a]+P[b]+P[c])/3,(P[a+1]+P[b+1]+P[c+1])/3,(P[a+2]+P[b+2]+P[c+2])/3))o.push(I[i],I[i+1],I[i+2]);}return {idx:buf(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(o)),n:o.length};}
+function hideIdx(m,ranges){var I=m.cpu.idx,h=new Uint8Array(I.length/3);ranges.forEach(function(R){R.forEach(function(g){for(var t=g[0];t<=g[1];t++)h[t]=1;});});var o=[];for(var t=0;t<h.length;t++)if(!h[t])o.push(I[t*3],I[t*3+1],I[t*3+2]);return {idx:buf(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(o)),n:o.length};}
 function tex2(cnv){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cnv);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}
-return {tex2:tex2,sub:sub,mk:mk,init:init,load:load,tex:tex,render:render,meshes:meshes,garment:garment};
+return {hideIdx:hideIdx,tex2:tex2,sub:sub,mk:mk,init:init,load:load,tex:tex,render:render,meshes:meshes,garment:garment};
 })();
