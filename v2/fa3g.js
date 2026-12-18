@@ -103,7 +103,7 @@ function tee(col,o){return Object.assign({t:'top',col:col,sl:.42,neck:'crew',hem
 var W={
  tsufocus:tee(BK,{dec:{f:[['pr','focus','',0,.21]],b:[['pr','semsufoco','',0,.24]]},fy:.07,by:.12}),
  tcirc:tee(BK,{dec:{f:[['pr','circF','',0,.09,.06]],b:[['pr','circB','',0,.26]]},fy:.06,by:.13}),
- jersey:tee('#efeee6',{neck:'v',vd:.06,sleeveCol:'#d8b414',polo:'#ffffff',dec:{span:.74,f:[['pr','jerF','',0,.56]],b:[['pr','jerB','',0,.5]]},fy:.31,by:.32}),
+ jersey:tee('#e6b916',{neck:'v',vd:.04,polo:'#e6b916',dec:{span:.3,f:[['pr','cbf','',0,.07,.085],['pr','jerS','',0,.042,-.085]]},fy:.07}),
  tdragon:tee('#121212',{dec:{f:[['logo','',WH,0,.1,.065]],b:[['pr','dragon','',0,.3]]},fy:.08,by:.16}),
  tgrafite:tee('#121212',{dec:{f:[['sym','',WH,0,.05,.07]],b:[['pr','grafite','',0,.3]]},fy:.06,by:.14}),
  tsuccess:tee('#1c1f3b',{dec:{f:[['logo','',WH,0,.1,.065]],b:[['pr','success','',0,.28]]},fy:.08,by:.16}),
@@ -139,7 +139,7 @@ var W={
  wide:{t:'bot',col:'#ece8df',len:2.12,flare:.09,off:.012,loft:1},
  legging:{t:'bot',col:BK,len:2.0,off:.002,dec:{f:[['logo','',WH,0,.06,-.12]]}},
  cargobege:{t:'bot',col:'#cdbd9d',len:1.97,flare:.035,off:.014,cargo:'#bba985',dec:{f:[['logo','','#151515',0,.07,-.12]]}},
- sfc:{t:'bot',col:BK,len:.72,flare:.03,off:.014,dec:{f:[['logo','',WH,0,.07,-.12]]}},
+ sfc:{t:'bot',col:BK,len:.72,flare:.03,off:.014,dec:{span:.5,f:[['oval','#111111','#f2f2f2',.07,.085,.1,'rgba(255,255,255,.9)','hem']]}},
  /* skirts */
  saiap:{t:'skirt',col:BK,hemD:.27,flare:.03,dec:{f:[['logo','',WH,0,.07,-.1]]}},
  xadrez:{t:'skirt',col:'#2a2a2a',hemD:.3,flare:.06,pat:4,patC:'#8a1c22',pleat:.008},
@@ -147,7 +147,7 @@ var W={
  longa:{t:'skirt',col:BK,hemD:.92,flare:.07,slit:[.5,.62]},
  saiacargo:{t:'skirt',col:'#cdbd9d',hemD:.52,flare:.06,slit:[0,.38]},
  /* shorts */
- shortsfc:{t:'bot',col:BK,len:.38,flare:.03,off:.012,dec:{f:[['sym','',WH,0,.035,-.1]]}},
+ shortsfc:{t:'bot',col:BK,len:.38,flare:.03,off:.012,dec:{span:.5,f:[['oval','#111111','#f2f2f2',.05,.07,.1,'rgba(255,255,255,.9)','hem']]}},
  shortjeans:{t:'bot',col:'#5b7fb0',len:.22,flare:.02,off:.008,pat:1},
  ciclista:{t:'bot',col:BK,len:.62,off:.002,dec:{f:[['logo','',WH,0,.05,-.12]]}},
  shortmol:{t:'bot',col:'#d9c7a7',len:.35,flare:.03,off:.012},
@@ -197,25 +197,28 @@ function piercing(c){var R=c.m.body.cpu.rst,N=c.M.nip,b=null;for(var i=0;i<R.len
 /* ---------- real garment meshes (MakeHuman community assets fitted in cloth.rb) ---------- */
 var CROP=function(K){return K.nip[1]-.09;};
 var MESH={tsufocus:{k:'tee'},tcirc:{k:'tee'},tdragon:{k:'tee'},tgrafite:{k:'tee'},tsuccess:{k:'tee'},tbegeest:{k:'tee'},tbranca:{k:'tee'},babylook:{k:'tee'},
- cropp:{k:'tee',crop:CROP},cropdragon:{k:'tee',crop:CROP},jersey:{k:'polo'},cropjersey:{k:'polo',crop:CROP},
+ cropp:{k:'tee',crop:CROP},cropdragon:{k:'tee',crop:CROP},jersey:{k:'polo',kw:'tee'},
  hverde:{k:'hood',pocket:1},hbege:{k:'hood',pocket:1},hoff:{k:'hood',pocket:1},cropverde:{k:'hood',crop:CROP},
  regata:{k:'tank'},canelado:{k:'tank'},topsfc:{k:'tank'},decotev:{k:'tank'},topfaixa:{k:'tube'},tomara:{k:'tube'},corset:{k:'tube'},halter:{k:'halter'},
  cargo:{k:'cargo',kw:'slim'},camo:{k:'cargo',kw:'slim'},cargobege:{k:'cargo',kw:'slim'},jeans:{k:'slim'},jogger:{k:'jog'},
  berm:{k:'berm'},bermbege:{k:'berm'},jorts:{k:'berm'},sfc:{k:'berm'},shortsfc:{k:'short'},shortmol:{k:'short'},shortjeans:{k:'jshort'},
- superstar:{k:'sock',side:[['sym','','#111111',-.065,.05]]},starline:{k:'sock',side:[['logoV','','#f2f2f2',-.11,.13]]},swirlsock:{k:'sock',side:[['pr','swirl','',-.075,.06]]},
+ superstar:{k:'sock',side:[['sym','','#111111',-.07,.075]]},starline:{k:'sock',side:[['logoV','','#f2f2f2',-.115,.15]]},swirlsock:{k:'sock',side:[['pr','swirl','',-.08,.085]]},
  snkw:{k:'snk'},snkb:{k:'snk'},snkg:{k:'snk'},snkc:{k:'snk'},snkchunky:{k:'snk'}};
 function yRange(g,key,use){g._yr=g._yr||{};if(g._yr[key])return g._yr[key];var P=g.cpu[use||'pos'],lo=9,hi=-9;for(var i=1;i<P.length;i+=3){if(P[i]<lo)lo=P[i];if(P[i]>hi)hi=P[i];}return g._yr[key]=[lo,hi];}
 function meshBuild(c,id,o,mp){var K=c.K,g=c.cl[mp.k],out=[];
- var r={mesh:g,kind:2,cloth:lin(o.col),gloss:o.gloss==null?.18:o.gloss,pat:o.pat||0,patC:o.patC?lin(o.patC):null,nocull:1,cov:1,hide:g.hide,hk:id,off:(o.t==='top'||o.t==='coat')?.008:0};out.push(r);
+ var r={mesh:g,kind:2,cloth:lin(o.col),gloss:o.gloss==null?.18:o.gloss,pat:o.pat||0,patC:o.patC?lin(o.patC):null,nocull:1,cov:1,hide:g.hide,hk:id,off:(o.t==='top'||o.t==='coat')?.012:0};out.push(r);
  if(mp.crop){var cy=mp.crop(K);r.clip=[cy,9];r.hideY=[cy+.02,9];}
  if(o.t==='sock'){var top=o.h||.3;r.clip=[-9,top];r.hideY=[-9,top-.02];r.pat=6;}
  if(o.t==='shoe'){r.cloth2=lin(o.sole||o.col);r.det=c.snkT;r.gloss=.3;r.pat=0;}
  var dec=o.dec?JSON.parse(JSON.stringify(o.dec)):null;
+ if(dec&&o.t==='bot'&&dec.f){var R0=g.cpu.rst,hy=9;for(var i0=0;i0<R0.length;i0+=3)if(Math.abs(R0[i0])>.06&&R0[i0+1]<hy)hy=R0[i0+1];dec.f.forEach(function(e){if(e[7]==='hem')e[3]=hy+e[3]-(K.waist-.06);});}
  if(mp.pocket){dec=dec||{};if(dec.f)dec.f.forEach(function(e){if(e[0]==='oval'){e[3]-=.05;e[4]*=1.25;}});var y0=K.neck-(o.fy==null?.1:o.fy)-.04,pc=(c.sex==='w'?K.waist-.02:K.cr+.2);var sc=lin(o.col).map(function(v){return Math.pow(v,1/2.2)*.62*255|0;});dec.f2=[['pocket','','rgb('+sc.join(',')+')',pc-y0,.3,0,.17]];}
  if(dec&&ART){if(o.t==='sock')dec=null;else{var D=decalTex(c,id,decalPos(c,dec,o));if(D){r.tex=D.tex;['f','b','f2'].forEach(function(s){if(D[s])r['d'+s.toUpperCase()]=D[s];});}}}
  if(mp.side&&ART){var top2=o.h||.3,R=g.cpu.rst,zs=0,zn=0;for(var i=0;i<R.length;i+=3)if(R[i]>0&&Math.abs(R[i+1]-(top2-.09))<.03){zs+=R[i+2];zn++;}var zc=zn?zs/zn:0;
   var D2=decalTex(c,id,{span:.25,s:mp.side.map(function(e){var q=e.slice();q[3]=top2+e[3];return q;})});if(D2){r.tex=D2.tex;r.dS=[D2.s[0],[zc,D2.s[1][1],.25,.25]];}}
  if(o.sleeveCol){/* jersey: sleeves in their own colour */var sx=K.shx-.005,body=MHV.sub(g,function(x,y,z){return Math.abs(x)<sx&&(!mp.crop||y>mp.crop(K));}),sl=MHV.sub(g,function(x,y,z){return Math.abs(x)>=sx;});r.idx=body.idx;r.n=body.n;out.push(Object.assign({},r,{idx:sl.idx,n:sl.n,cloth:lin(o.sleeveCol),tex:null,dF:null,dB:null,dF2:null,hide:null}));}
+ if(mp.k==='hood'){/* hoodie: close the jacket V with a crew neck in the same fabric */var hb=c.m.body,oc={neck:null},lo=c.sex==='w'?K.nip[1]+.02:K.neck-.26;out.push({mesh:MHV.garment(hb,function(x,y,z,s){if(s[2]>.3||s[4]>.45||z<.005)return -1;return Math.min(neckCut(K,oc,x,y,z),y-lo,.14-Math.abs(x));},{off:.012,smooth:6}),kind:2,cloth:lin(o.col),gloss:r.gloss,pat:0,cov:1,nocull:1});out.push({mesh:MHV.garment(hb,function(x,y,z,s){if(s[2]>.3||s[4]>.45)return -1;return .011-Math.abs(neckCut(K,oc,x,y,z)-.011);},{off:.017,smooth:6}),kind:2,cloth:lin(o.col).map(function(v){return v*.82;}),gloss:r.gloss,pat:6,cov:1,nocull:1});}
+ if(o.polo&&mp.k==='tee'&&c.cl.polo){/* women: collar of the fitted polo over the tee */var PL=c.cl.polo,cs=MHV.sub(PL,function(x,y,z){return y>K.neck-.075;});out.push(Object.assign({},r,{mesh:PL,idx:cs.idx,n:cs.n,tex:null,dF:null,dB:null,dF2:null,hide:null,clip:null,hideY:null,off:.014}));}
  c.cache[id]=out;return out;}
 function build(c,id){if(c.cache[id])return c.cache[id];var o=W[id],K=c.K,b=c.m.body,out=[];if(!o)return [];var MP=MESH[id]&&(c.sex==='w'&&MESH[id].kw?Object.assign({},MESH[id],{k:MESH[id].kw}):MESH[id]);if(c.cl&&MP&&c.cl[MP.k])return meshBuild(c,id,o,MP);
  var drape=c.drape||(c.drape=drapeFn(c));var col=lin(o.col),cl={kind:2,cloth:col,gloss:o.gloss==null?.18:o.gloss,pat:o.pat||0,patC:o.patC?lin(o.patC):null};
@@ -304,6 +307,8 @@ function scene(sex,st){var c=CH[sex];if(!c||!c.t)return null;var m=c.m,t=c.t,S=[
  ['sock','shoe','bot','dress','top','acc','coat','bag','hat','eyes'].forEach(function(k){if(look[k])build(c,look[k]).forEach(function(o){if(k==='top'&&look.coat&&o.cov)return;S.push(o);});});
  var HS=S.filter(function(o){return o.hide;});if(HS.length){var hk=HS.map(function(o){return o.hk;}).join(";");c.hideC=c.hideC||{};if(!c.hideC[hk]){var bp=m.body.cpu.pos,bi=m.body.cpu.idx,R=[];HS.forEach(function(o){var rg=o.hide;if(o.hideY){var Y=o.hideY;rg=[];o.hide.forEach(function(g){for(var t=g[0];t<=g[1];t++){var cy=(bp[bi[t*3]*3+1]+bp[bi[t*3+1]*3+1]+bp[bi[t*3+2]*3+1])/3;if(cy>Y[0]&&cy<Y[1])rg.push([t,t]);}});}R.push(rg);});c.hideC[hk]=MHV.hideIdx(m.body,R);}S[0].idx=c.hideC[hk].idx;S[0].n=c.hideC[hk].n;}
  var BO=look.bot&&MESH[look.bot]&&c.cl&&c.cl[(sex==='w'&&MESH[look.bot].kw)||MESH[look.bot].k],SO=S.filter(function(o){return o.mesh===(c.cl&&c.cl.sock);})[0];if(BO&&SO&&W[look.bot].len>=1.9){var hy=yRange(BO,'r','rst')[0]+.035;S[S.indexOf(SO)]=Object.assign({},SO,{clip:[-9,Math.min(SO.clip?SO.clip[1]:9,hy)]});}
+ var SN=sh&&c.cl&&c.cl.snk&&S.filter(function(o){return o.mesh===c.cl.snk;})[0],BJ=BO?S.findIndex(function(o){return o.mesh===BO;}):-1;if(SN&&BJ>=0&&W[look.bot].len>=1.9){/* long trousers fall over the sneaker: widen the hem around the shoe collar */var fk=look.bot+'|'+sex;c.flC=c.flC||{};if(!c.flC[fk]){var sp=c.cl.snk.cpu.pos,bp2=BO.cpu.pos,hy2=yRange(BO,'p')[0],cen=[[0,0,0],[0,0,0]];for(var q=0;q<sp.length;q+=3)if(sp[q+1]>.06&&sp[q+1]<.13){var sd=sp[q]>0?0:1;cen[sd][0]+=sp[q];cen[sd][1]+=sp[q+2];cen[sd][2]++;}cen=cen.map(function(v){return [v[0]/(v[2]||1),v[1]/(v[2]||1)];});var Rs=[0,0],Rp=[0,0],np=[0,0];for(q=0;q<sp.length;q+=3)if(sp[q+1]>.05&&sp[q+1]<.14){sd=sp[q]>0?0:1;if(sp[q+2]<cen[sd][1]+.03)Rs[sd]=Math.max(Rs[sd],Math.hypot(sp[q]-cen[sd][0],sp[q+2]-cen[sd][1]));}for(q=0;q<bp2.length;q+=3)if(bp2[q+1]<hy2+.04){sd=bp2[q]>0?0:1;Rp[sd]+=Math.hypot(bp2[q]-cen[sd][0],bp2[q+2]-cen[sd][1]);np[sd]++;}var amt=Math.max(0,Math.max(Rs[0]+.012-Rp[0]/(np[0]||1),Rs[1]+.012-Rp[1]/(np[1]||1)));c.flC[fk]=hy2>.1?{}:{fl:[cen[0][0],cen[0][1],cen[1][0],cen[1][1]],flh:[hy2+.11,Math.min(.026,amt),hy2+.015]};}S[BJ]=Object.assign({},S[BJ],c.flC[fk]);}
+ var TM=look.top&&MESH[look.top],TO=TM&&!TM.crop&&c.cl&&c.cl[(sex==='w'&&TM.kw)||TM.k],BI=BO?S.findIndex(function(o){return o.mesh===BO;}):-1;if(sex==='w'&&TO&&BI>=0&&!look.coat){/* top hangs over the bottom: drop the bottom's hidden waist so it cannot poke through */var ty=yRange(TO,'r','rst')[0]+.025;S[BI]=Object.assign({},S[BI],{clip:[-9,ty]});}
  if(sh&&MESH[look.shoe]&&c.cl)S.lift=Math.max(0,-yRange(c.cl.snk,'p')[0]);
  var MH=[look.coat,look.top].filter(function(id){return id&&MESH[id]&&MESH[id].k==='hood'&&c.cl&&c.cl.hood;})[0];
  if(MH&&!hat){var HO2=S.filter(function(o){return o.blend===2;})[0];if(HO2){var hm=m.hair;if(!hm._overHood){/* lay the hair over the hood: back height map of the hood, push hair behind it */

@@ -58,11 +58,11 @@ function tube(m,pts,rad,lift,P,N,I){var R=m.cpu.rst,Q=m.cpu.pos,NN=m.cpu.nrm,bas
   if(i>0)for(k=0;k<S;k++){var a0=base+(i-1)*S+k,a1=base+(i-1)*S+(k+1)%S,b0=base+i*S+k,b1=base+i*S+(k+1)%S;I.push(a0,b0,a1,a1,b0,b1);}}}
 function arc(m,cx,cz,t0,t1,yf,lim){var o=[];for(var k=0;k<=36;k++){var t=t0+(t1-t0)*k/36;o.push(radial(m,cx,cz,t,yf(t),lim));}return o;}
 /* bikini strings for the woman */
-function bikini(m,M,part){var P=[],N=[],I=[],Nn=M.nip,torso=function(x,y,z){return Math.abs(x)<.2;},neck=function(x){return Math.abs(x)<.09;};
- var ap=Nn[1]+.088,yb=Nn[1]-.052,ny=Nn[1]+.205;
+function bikini(m,M,part){var P=[],N=[],I=[],Nn=M.nip,torso=function(x,y,z){return Math.abs(x)<.2;},neck=function(x){return Math.abs(x)<.075;};
+ var ap=Nn[1]+.088,yb=Nn[1]-.052,ny=Nn[1]+.235;
  if(part!=='bot'){
- [1,-1].forEach(function(s){var a0=face(m,s*(Nn[0]-.012),ap,1,torso),a1=face(m,s*.05,ny,1,neck);if(!a0||!a1)return;a0[2]+=.006;var pts=[];for(var k=0;k<=10;k++){var t=k/10;pts.push([a0[0]+(a1[0]-a0[0])*t,a0[1]+(a1[1]-a0[1])*t,a0[2]+(a1[2]-a0[2])*t]);}tube(m,pts,.0017,.0012,P,N,I);});
- tube(m,arc(m,0,midZ(m,ny),Math.PI*.33,Math.PI*1.67,function(){return ny;},neck),.0017,.0026,P,N,I);
+ [1,-1].forEach(function(s){var a0=face(m,s*(Nn[0]-.012),ap,1,torso),a1=radial(m,0,midZ(m,ny),s*Math.PI*.36,ny,neck);if(!a0||!a1)return;a0[2]+=.006;var pts=[];for(var k=0;k<=10;k++){var t=k/10;pts.push([a0[0]+(a1[0]-a0[0])*t,a0[1]+(a1[1]-a0[1])*t,a0[2]+(a1[2]-a0[2])*t]);}tube(m,pts,.0017,.0012,P,N,I);});
+ tube(m,arc(m,0,midZ(m,ny),Math.PI*.36,Math.PI*1.64,function(){return ny;},neck),.0017,.0026,P,N,I);
  [1,-1].forEach(function(s){var c0=face(m,s*(Nn[0]+.05),Nn[1]-.049,1,torso);if(!c0)return;c0[2]+=.004;var c1=radial(m,0,midZ(m,yb),s*Math.PI*.5,yb+.012*Math.min(1,Math.abs(Math.cos(Math.PI*.5)-1)/1.2),torso);if(!c1)return;var pts=[];for(var k=0;k<=8;k++){var t=k/8;pts.push([c0[0]+(c1[0]-c0[0])*t,c0[1]+(c1[1]-c0[1])*t,c0[2]+(c1[2]-c0[2])*t]);}tube(m,pts,.0017,.0012,P,N,I);});
  tube(m,arc(m,0,midZ(m,yb),Math.PI*.5,Math.PI*1.5,function(t){return yb+.012*Math.min(1,Math.abs(Math.cos(t)-1)/1.2);},torso),.0017,.0026,P,N,I);
  tube(m,[face(m,-(Nn[0]-.072),yb,1,torso),face(m,0,yb+.006,1,torso),face(m,Nn[0]-.072,yb,1,torso)],.0017,.0028,P,N,I);

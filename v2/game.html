@@ -229,9 +229,11 @@ function logo(c,x,y,w,col,al){return art(c,'logo',x,y,w,col,al);}
 var PR={circF:['circF',462,351,100,50],circB:['circB',362,278,300,300],focus:['sufF',422,323,180,70],semsufoco:['sufB',387,283,250,70],
  dragon:['looks2',830,340,250,330],grafite:['looks2',1215,440,250,160],success:['looks2',2000,330,200,280,1],circular:['looks3',140,400,180,170,1],
  swirl:['swirl',443,465,120,180],b12:['b12',420,415,190,170],ratos:['ratos',440,375,200,180],tsdp:['tsdp',420,400,200,150],tsdg:['tsdg',425,395,200,150,1],
- jerF:['jerF',262,222,500,600,2],jerB:['jerB',305,262,415,557,2]};
+ jerF:['jerF',262,222,500,600,2],jerB:['jerB',305,262,415,557,2],
+ cbf:['jerF',570,344,56,82,3],jerS:['jerF',422,360,32,52,3]};
 function prC(k){var p=PR[k];if(p.c)return p.c;var i=img(p[0]);if(!i)return null;var q=document.createElement('canvas');q.width=p[3];q.height=p[4];var x=q.getContext('2d');x.drawImage(i,p[1],p[2],p[3],p[4],0,0,p[3],p[4]);
- if(p[5]!==2){var w=p[3],h=p[4];x.globalCompositeOperation='destination-in';var g=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.34,w/2,h/2,Math.max(w,h)*.56);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);}return p.c=q;}
+ if(p[5]===3){/* key out the shirt yellow around a badge */var D=x.getImageData(0,0,p[3],p[4]),d=D.data;for(var j=0;j<d.length;j+=4){var R=d[j],G=d[j+1],B=d[j+2],s=Math.min((R-115)/20,(G-80)/20,(125-B)/20,(100-Math.abs(R-G))/20);s=Math.max(0,Math.min(1,s));d[j+3]=Math.round(d[j+3]*(1-s));}x.putImageData(D,0,0);}
+ if(p[5]!==2&&p[5]!==3){var w=p[3],h=p[4];x.globalCompositeOperation='destination-in';var g=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.34,w/2,h/2,Math.max(w,h)*.56);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);}return p.c=q;}
 function print(c,k,x,y,w){var p=PR[k],q=prC(k);if(!q)return;var h=w*p[4]/p[3];c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';if(!p[5])c.globalCompositeOperation='lighten';c.drawImage(q,x-w/2,y-h/2,w,h);c.restore();}
 function texture(c,k,pts){var q=prC(k);if(!q)return;var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(function(p){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);});
  function path(){c.beginPath();pts.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);});c.closePath();}
@@ -982,7 +984,6 @@ var ITEMS=[
  {id:'halter',c:'tops',s:'w',n:'Top frente única SUCOF',l:'top',d:function(c,F){halter(c,F,'#151515');if(!BK)sym(c,150,186,14,'#f2f2f2');}},
  {id:'canelado',c:'tops',s:'w',n:'Top canelado off white',l:'top',d:function(c,F){tank(c,F,'#ece8df',{crop:236,pat:'rib',fit:1});if(!BK)logo(c,150,206,44,'#111');}},
  {id:'topsfc',c:'tops',s:'w',n:'Top esportivo SUCOF',l:'top',d:function(c,F){tank(c,F,'#151515',{crop:212,fit:1});R(c,120,200,60,10,'#f2f2f2');logo(c,150,205,36,'#111');}},
- {id:'cropjersey',c:'tops',s:'w',n:'Cropped Jersey Brasil',url:'/produtos/jersey-sucof-brasil/',l:'top',d:function(c,F){jersey(c,F,{crop:236});}},
  {id:'cropverde',c:'tops',s:'w',n:'Cropped moletom verde',url:'/produtos/moletom-tonal-verde1/',l:'top',d:function(c,F){tee(c,F,'#5b6440',{crop:238,long:1,slW:30,wide:10,hood:1,det:'#c8c9b0'});if(!BK)logo(c,150,190,46,'#7c8560');}},
  // jaquetas (ambos)
  {id:'cortavento',c:'jaquetas',s:'mw',n:'Corta-vento SUCOF preta',l:'coat',d:function(c,F){jacket(c,F,'#151515',{zip:1,collar:'#2a2a2a',hem:'#f2f2f2',lw:130});}},
