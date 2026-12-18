@@ -1,6 +1,6 @@
 /* SUCOF Fashion 3D viewer: tiny WebGL renderer for MakeHuman (CC0) meshes */
 var MHV=(function(){
-var VS='attribute vec3 aP,aN,aR;attribute vec2 aT;attribute float aK;uniform mat4 uM,uPV;uniform float uOff;uniform vec4 uFl;uniform vec3 uFlH;varying vec3 vP,vN,vR,vO;varying vec2 vT;varying float vK;void main(){vO=aN;vec3 p=aP+aN*uOff;if(uFlH.y>0.&&p.y<uFlH.x){vec2 c=p.x>0.?uFl.xy:uFl.zw;vec2 d=p.xz-c;float l=length(d);float t=clamp((uFlH.x-p.y)/(uFlH.x-uFlH.z),0.,1.);t=t*t*(3.-2.*t);if(l>1e-4)p.xz+=d/l*uFlH.y*t;}vec4 w=uM*vec4(p,1.);vP=w.xyz;vN=mat3(uM)*aN;vT=aT;vR=aR;vK=aK;gl_Position=uPV*w;}';
+var VS='attribute vec3 aP,aN,aR;attribute vec2 aT;attribute float aK;uniform mat4 uM,uPV;uniform float uOff;uniform vec4 uFl;uniform vec3 uFlH;uniform vec4 uJig,uJigC;varying vec3 vP,vN,vR,vO;varying vec2 vT;varying float vK;void main(){vO=aN;vec3 p=aP+aN*uOff;if(uJig.w>0.){float r=length(vec2(abs(p.x)-uJigC.x,p.y-uJigC.y))/uJigC.w;float jw=(1.-smoothstep(.45,1.,r))*smoothstep(uJigC.z-.15,uJigC.z-.05,p.z);p+=uJig.xyz*jw;}if(uFlH.y>0.&&p.y<uFlH.x){vec2 c=p.x>0.?uFl.xy:uFl.zw;vec2 d=p.xz-c;float l=length(d);float t=clamp((uFlH.x-p.y)/(uFlH.x-uFlH.z),0.,1.);t=t*t*(3.-2.*t);if(l>1e-4)p.xz+=d/l*uFlH.y*t;}vec4 w=uM*vec4(p,1.);vP=w.xyz;vN=mat3(uM)*aN;vT=aT;vR=aR;vK=aK;gl_Position=uPV*w;}';
 var FS=['precision highp float;varying vec3 vP,vN,vR,vO;varying vec2 vT;varying float vK;uniform sampler2D uTex;uniform vec3 uTint,uCam,uCloth;uniform float uKind,uHasTex,uGloss,uGray,uPat;uniform vec3 uPatC;uniform vec4 uDF,uDFP,uDB,uDBP,uDF2,uDF2P,uDS,uDSP;uniform sampler2D uTex2;uniform float uHasDet;uniform vec3 uCloth2;uniform vec2 uClip;',
 'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
 'float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}',
@@ -48,7 +48,7 @@ function init(c){cv=c;gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:tru
  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
  pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
  ['aP','aN','aT','aR','aK'].forEach(function(n){L[n]=gl.getAttribLocation(pr,n);});
- ['uM','uPV','uOff','uTex','uTint','uCam','uKind','uHasTex','uGloss','uCloth','uGray','uPat','uPatC','uDF','uDFP','uDB','uDBP','uDF2','uDF2P','uDS','uDSP','uTex2','uHasDet','uCloth2','uClip','uFl','uFlH'].forEach(function(n){L[n]=gl.getUniformLocation(pr,n);});
+ ['uM','uPV','uOff','uTex','uTint','uCam','uKind','uHasTex','uGloss','uCloth','uGray','uPat','uPatC','uDF','uDFP','uDB','uDBP','uDF2','uDF2P','uDS','uDSP','uTex2','uHasDet','uCloth2','uClip','uFl','uFlH','uJig','uJigC'].forEach(function(n){L[n]=gl.getUniformLocation(pr,n);});
  return true;}
 function buf(t,d){var b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b;}
 function load(key,url){return fetch(url).then(function(r){return r.arrayBuffer();}).then(function(ab){var n=new DataView(ab).getUint32(0,true);var h=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,4,n)));var o=4+n,m={};
@@ -96,6 +96,8 @@ function render(list,ang,cam){var W=cv.clientWidth*Math.min(2,window.devicePixel
  cam=cam||{y:.92,d:4.2,ty:.9,fov:.5};
  /* the figure turns; camera and lights stay, so it is always lit from the front */
  var ca=Math.cos(ang),sa=Math.sin(ang);
+ /* soft bust sway: a damped spring driven by how fast the figure turns */
+ if(cam.jig){var now=performance.now(),J=render._j;if(!J||now-J.t>300)J=render._j={a:ang,t:now,w:0,s:0,v:0};var dt=Math.min(.05,Math.max(.004,(now-J.t)/1000)),om=(ang-J.a)/dt,w0=J.w;J.w+=(om-J.w)*.5;var acc=(J.w-w0)/dt;J.a=ang;J.t=now;J.v+=(-170*J.s-7*J.v-.07*acc)*dt;J.s+=J.v*dt;if(J.s>.022){J.s=.022;J.v=0;}if(J.s<-.022){J.s=-.022;J.v=0;}gl.uniform4fv(L.uJig,[J.s,-.35*Math.abs(J.s),0,1]);gl.uniform4fv(L.uJigC,cam.jig);}else gl.uniform4fv(L.uJig,[0,0,0,0]);
  gl.uniformMatrix4fv(L.uM,false,[ca,0,-sa,0,0,1,0,0,sa,0,ca,0,0,0,0,1]);
  var e=[0,cam.y,cam.d],PV=mul(mat4Persp(cam.fov,W/H,.1,20),lookAt(e,[0,cam.ty,0]));gl.uniformMatrix4fv(L.uPV,false,PV);gl.uniform3fv(L.uCam,e);
  gl.disable(gl.BLEND);gl.depthMask(true);gl.enable(gl.CULL_FACE);
