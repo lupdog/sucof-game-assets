@@ -77,6 +77,10 @@ function garment(m,fn,opt){opt=opt||{};var depth=opt.depth==null?3:opt.depth;var
   if(!(ka>0&&kb>0&&kc>0)&&d>0){var ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);tri(a,ab,ca,d-1);tri(ab,b,bc,d-1);tri(ca,bc,c,d-1);tri(ab,bc,ca,d-1);return;}
   oI.push(a,b,c);}
  for(var i=0;i<I.length;i+=3)tri(base(I[i]),base(I[i+1]),base(I[i+2]),depth);
+ /* bordas lisas: cada ponto que ficou do lado de fora do corte vai para cima da linha do corte */
+ if(!opt.rough){var acc={};for(var ii=0;ii<oI.length;ii+=3)for(var e=0;e<3;e++){var a0=oI[ii+e];if(oK[a0]>0)continue;for(var f=1;f<3;f++){var b0=oI[ii+(e+f)%3];if(oK[b0]<=0)continue;(acc[a0]=acc[a0]||[]).push([b0,oK[b0]/(oK[b0]-oK[a0])]);}}
+  Object.keys(acc).forEach(function(kk){var a=+kk,L=acc[a],m=L.length,np=[0,0,0],nr=[0,0,0],nn=[0,0,0],nt=[0,0],j;L.forEach(function(q){var b=q[0],t=Math.max(0,Math.min(1,q[1]));for(j=0;j<3;j++){np[j]+=oP[b*3+j]+(oP[a*3+j]-oP[b*3+j])*t;nr[j]+=oR[b*3+j]+(oR[a*3+j]-oR[b*3+j])*t;nn[j]+=oN[b*3+j]+(oN[a*3+j]-oN[b*3+j])*t;}for(j=0;j<2;j++)nt[j]+=oT[b*2+j]+(oT[a*2+j]-oT[b*2+j])*t;});
+   var ln=Math.hypot(nn[0],nn[1],nn[2])||1;for(j=0;j<3;j++){oP[a*3+j]=np[j]/m;oR[a*3+j]=nr[j]/m;oN[a*3+j]=nn[j]/ln;}for(j=0;j<2;j++)oT[a*2+j]=nt[j]/m;oK[a]=0;});}
  /* bake offset */var n=oR.length/3,off=opt.off||0,Pin=oP.slice();for(i=0;i<n;i++){var o=typeof off==='function'?off(oR[i*3],oR[i*3+1],oR[i*3+2],oS.slice(i*5,i*5+5)):off;for(var k=0;k<3;k++)oP[i*3+k]+=oN[i*3+k]*o;if(opt.push)oP[i*3+2]+=opt.push(oR[i*3],oR[i*3+1],oR[i*3+2],oS.slice(i*5,i*5+5),oN[i*3],oN[i*3+1],oN[i*3+2]);}
  /* smoothing: hides toes/bumps under fabric, never sinks below the skin offset */
  if(opt.smooth){/* weld uv-seam duplicates so smoothing never opens cracks */var wk={},can=new Int32Array(n);for(i=0;i<n;i++){var key=Math.round(oR[i*3]*2e4)+'_'+Math.round(oR[i*3+1]*2e4)+'_'+Math.round(oR[i*3+2]*2e4);if(wk[key]==null)wk[key]=i;can[i]=wk[key];}
@@ -89,6 +93,9 @@ if(opt.smooth||opt.push){var wk2={},cn=new Int32Array(n);for(i=0;i<n;i++){var kq
  var an=new Float32Array(n*3);for(i=0;i<oI.length;i+=3){var a=oI[i]*3,b=oI[i+1]*3,c=oI[i+2]*3,e1x=oP[b]-oP[a],e1y=oP[b+1]-oP[a+1],e1z=oP[b+2]-oP[a+2],e2x=oP[c]-oP[a],e2y=oP[c+1]-oP[a+1],e2z=oP[c+2]-oP[a+2],nx=e1y*e2z-e1z*e2y,ny=e1z*e2x-e1x*e2z,nz=e1x*e2y-e1y*e2x;
   var on=oN[a]*nx+oN[a+1]*ny+oN[a+2]*nz;if(on<0){nx=-nx;ny=-ny;nz=-nz;}[oI[i],oI[i+1],oI[i+2]].forEach(function(v){var t=cn[v]*3;an[t]+=nx;an[t+1]+=ny;an[t+2]+=nz;});}
  for(i=0;i<n;i++){var t=cn[i]*3,l=Math.hypot(an[t],an[t+1],an[t+2]);if(l>1e-12){oN[i*3]=an[t]/l;oN[i*3+1]=an[t+1]/l;oN[i*3+2]=an[t+2]/l;}}}
+/* costura: pontos que estão no mesmo lugar do corpo ficam juntos, sem rachadura */
+{var gw={},gk=new Array(n);for(i=0;i<n;i++){var kw=Math.round(oR[i*3]*1500)+'_'+Math.round(oR[i*3+1]*1500)+'_'+Math.round(oR[i*3+2]*1500);(gw[kw]=gw[kw]||[]).push(i);}
+ Object.keys(gw).forEach(function(kw){var L=gw[kw];if(L.length<2)return;var s=[0,0,0],t=[0,0,0];L.forEach(function(v){for(var k=0;k<3;k++){s[k]+=oP[v*3+k];t[k]+=oN[v*3+k];}});var tl=Math.hypot(t[0],t[1],t[2])||1;L.forEach(function(v){for(var k=0;k<3;k++){oP[v*3+k]=s[k]/L.length;oN[v*3+k]=t[k]/tl;}});});}
 return {pos:buf(gl.ARRAY_BUFFER,new Float32Array(oP)),nrm:buf(gl.ARRAY_BUFFER,new Float32Array(oN)),uv:buf(gl.ARRAY_BUFFER,new Float32Array(oT)),rst:buf(gl.ARRAY_BUFFER,(function(){/* decals ride on the fabric: follow the smoothed surface, flattened onto the projection plane */var D=new Float32Array(oR);for(var q=0;q<n;q++){D[q*3]+=oP[q*3]-Pin[q*3];D[q*3+1]+=oP[q*3+1]-Pin[q*3+1];}return D;})()),k:buf(gl.ARRAY_BUFFER,new Float32Array(oK)),idx:buf(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(oI)),n:oI.length,cpu:{pos:new Float32Array(oP),nrm:new Float32Array(oN),rst:new Float32Array(oR),idx:new Uint32Array(oI),k:new Float32Array(oK)}};}
 /* scene: list of {mesh, tex, tint, kind, gloss, blend} */
 function render(list,ang,cam){var W=cv.clientWidth*Math.min(2,window.devicePixelRatio||1)|0,H=cv.clientHeight*Math.min(2,window.devicePixelRatio||1)|0;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
