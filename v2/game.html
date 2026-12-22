@@ -1057,7 +1057,6 @@ var ITEMS=[
  {id:'tdragon',c:'camisetas',s:'mw',n:'Camiseta preta estampa vermelha',l:'top',d:function(c,F){tee(c,F,'#121212',{len:330,wide:14});if(BK)logo(c,150,150,46,'#f2f2f2');else print(c,'dragon',150,218,118);}},
  {id:'tgrafite',c:'camisetas',s:'mw',n:'Camiseta preta SUCOF grafite',l:'top',d:function(c,F){tee(c,F,'#121212',{len:330,wide:14});if(BK)print(c,'grafite',150,196,150);else sym(c,172,172,15,'#f2f2f2');}},
  {id:'tsuccess',c:'camisetas',s:'mw',n:'Camiseta marinho estampa Success',l:'top',d:function(c,F){tee(c,F,'#1c1f3b',{len:330,wide:14});if(!BK)logo(c,150,150,46,'#f2f2f2');}},
- {id:'tbegeest',c:'camisetas',s:'mw',n:'Camiseta Pirate’s Dash bege',l:'top',d:function(c,F){tee(c,F,'#a39a6e',{len:330,wide:14});if(BK)print(c,'pdB',150,220,150);else print(c,'pdF',176,190,46);}},
  {id:'hverde',c:'moletons',s:'mw',n:'Hoodie Tonal verde',url:'/produtos/moletom-tonal-verde1/',l:'top',d:function(c,F){tee(c,F,'#5b6440',{len:320,long:1,slW:34,wide:16,hood:1,det:'#c8c9b0'});if(!BK)logo(c,150,190,52,'#7c8560');}},
  {id:'hbege',c:'moletons',s:'mw',n:'Hoodie Tonal bege',url:'/produtos/hoodie-tonal-bege/',l:'top',d:function(c,F){tee(c,F,'#d9c7a7',{len:320,long:1,slW:34,wide:16,hood:1,det:'#f2ead8'});if(!BK)logo(c,150,190,52,'#b9a67f');}},
  {id:'hoff',c:'moletons',s:'mw',n:'Hoodie Tonal off white',url:'/produtos/moletom-tonal-offwhite/',l:'top',d:function(c,F){tee(c,F,'#ece8df',{len:320,long:1,slW:34,wide:16,hood:1,det:'#fff'});if(!BK)logo(c,150,190,52,'#c8c3b6');}},
@@ -1123,10 +1122,6 @@ var ITEMS=[
  {id:'gcat',c:'oculos',s:'w',n:'Óculos gatinho',l:'eyes',d:function(c,F){shades(c,F,{kind:'cat',col:'rgba(15,10,10,.92)'});}},
  {id:'gneon',c:'oculos',s:'mw',n:'Óculos shield espelhado',l:'eyes',d:function(c,F){shades(c,F,{kind:'shield',col:'rgba(120,200,255,.85)'});}},
  // bolsas
- {id:'shoulder',c:'bolsas',s:'mw',n:'Shoulder bag SUCOF',l:'bag',d:function(c,F){bag(c,F,{kind:'cross',col:'#151515'});}},
- {id:'baguete',c:'bolsas',s:'w',n:'Bolsa baguete SUCOF',l:'bag',d:function(c,F){bag(c,F,{kind:'baguette',col:'#151515'});}},
- {id:'ecobag',c:'bolsas',s:'mw',n:'Ecobag SUCOF',l:'bag',d:function(c,F){bag(c,F,{kind:'tote',col:'#ece8df',ink:'#151515'});}},
- // meias
  {id:'superstar',c:'meias',s:'mw',n:'Superstar Socks branca',url:'/produtos/meia-superstar-branca/',l:'sock',d:function(c,F){socks(c,F,'#f2f2f2',{h:470,logo:'#111'});}},
  {id:'starline',c:'meias',s:'mw',n:'Starline Socks preta',url:'/produtos/meia-canoalto-starline-preta/',l:'sock',d:function(c,F){socks(c,F,'#151515',{h:470,logo:'#f2f2f2',band:'#f2f2f2'});}},
  {id:'swirlsock',c:'meias',s:'mw',n:'Meia SUCOF Swirl preta',url:'/produtos/meia-sucof-swirl-unissex/',l:'sock',d:function(c,F){socks(c,F,'#141414',{h:492,pr:'swirl'});}},
@@ -1141,8 +1136,8 @@ var ITEMS=[
  {id:'sandp',c:'sandalia',s:'w',n:'Sandália plataforma preta',l:'shoe',d:function(c,F){sandal(c,F,{col:'#151515',sole:'#151515',plat:10});}},
  {id:'sandb',c:'sandalia',s:'w',n:'Sandália tiras bege',l:'shoe',d:function(c,F){sandal(c,F,{col:'#cdbd9d',sole:'#8a6a45',plat:3});}}
 ];
-var CATS={m:[['camisetas','Camisetas'],['moletons','Moletons'],['jaquetas','Jaquetas'],['calcas','Calças'],['bermuda','Bermudas'],['bone','Boné'],['oculos','Óculos'],['acessorios','Acessórios'],['bolsas','Bolsas'],['meias','Meias'],['tenis','Tênis'],['chinelo','Chinelo']],
- w:[['tops','Tops'],['camisetas','Camisetas'],['moletons','Moletons'],['jaquetas','Jaquetas'],['saias','Saias'],['shortinhos','Shortinhos'],['bermuda','Bermudas'],['calcas','Calças'],['vestido','Vestidos'],['calcinha','Calcinha'],['bone','Boné'],['oculos','Óculos'],['acessorios','Acessórios'],['bolsas','Bolsas'],['meias','Meias'],['tenis','Tênis'],['chinelo','Chinelo'],['sandalia','Sandália']]};
+var CATS={m:[['camisetas','Camisetas'],['moletons','Moletons'],['jaquetas','Jaquetas'],['calcas','Calças'],['bermuda','Bermudas'],['bone','Boné'],['oculos','Óculos'],['meias','Meias'],['tenis','Tênis'],['chinelo','Chinelo']],
+ w:[['tops','Tops'],['camisetas','Camisetas'],['moletons','Moletons'],['jaquetas','Jaquetas'],['saias','Saias'],['shortinhos','Shortinhos'],['bermuda','Bermudas'],['calcas','Calças'],['vestido','Vestidos'],['calcinha','Calcinha'],['bone','Boné'],['oculos','Óculos'],['acessorios','Acessórios'],['meias','Meias'],['tenis','Tênis'],['chinelo','Chinelo'],['sandalia','Sandália']]};
 function bustShade(c){for(var b=0;b<2;b++){c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=2;c.beginPath();c.ellipse(b?165:135,200,18,16,0,.18*Math.PI,.82*Math.PI);c.stroke();}}
 function buttShade(c){c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=2;for(var b=0;b<2;b++){c.beginPath();c.ellipse(b?166:134,318,24,20,0,.12*Math.PI,.88*Math.PI);c.stroke();}c.beginPath();c.moveTo(150,300);c.lineTo(150,334);c.stroke();}
 function cleavage(c,top,v){poly(c,[[139,top],[161,top],[150,top+v]],SKC,false);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=2;c.beginPath();c.moveTo(150,top+v-20);c.lineTo(150,top+v-3);c.stroke();c.strokeStyle='#0b0b0b';c.lineWidth=2.5;c.beginPath();c.moveTo(139,top);c.lineTo(150,top+v);c.lineTo(161,top);c.stroke();}
@@ -1157,9 +1152,7 @@ ITEMS.push(
  {id:'calpreta',c:'calcinha',s:'w',l:'uw',d:function(c,F){highcut(c,F,'#151515','#f2f2f2');}},
  {id:'calbranca',c:'calcinha',s:'w',l:'uw',d:function(c,F){highcut(c,F,'#f2f2f2','#111');}},
  {id:'calrosa',c:'calcinha',s:'w',l:'uw',d:function(c,F){highcut(c,F,'#e94f8b','#fff');}},
- {id:'corrente',c:'acessorios',s:'mw',l:'acc',d:function(c,F){c.save();c.strokeStyle='#c9ccd3';c.lineWidth=3;c.setLineDash([4,3]);c.beginPath();if(BK){c.moveTo(138,124);c.quadraticCurveTo(150,130,162,124);c.stroke();c.restore();return;}c.moveTo(136,122);c.quadraticCurveTo(150,176,164,122);c.stroke();c.restore();sym(c,150,160,15,'#dfe3ea');}},
  {id:'choker',c:'acessorios',s:'w',l:'acc',d:function(c,F){R(c,139,116,22,6,'#111');if(!BK)sym(c,150,121,8,'#dfe3ea');}},
- {id:'cinto',c:'acessorios',s:'mw',l:'acc',d:function(c,F){var y=F.waist+11,x0=F.hip[0][0]-24,x1=F.hip[1][0]+24;R(c,x0,y,x1-x0,10,'#111');if(!BK){R(c,141,y-3,18,16,'#c9ccd3');c.strokeStyle='#0b0b0b';c.lineWidth=1.5;c.strokeRect(141,y-3,18,16);sym(c,150,y+5,9,'#111');}}}
 );
 var NM={tsufocus:'Sem Sufocus',tcirc:'Círculo',jersey:'Brasil',tdragon:'Dragão',tgrafite:'Grafite',tsuccess:'Success',tbegeest:'Pirate’s Dash',hverde:'Hoodie verde',hbege:'Hoodie bege',hoff:'Hoodie off',tbranca:'Branca',regata:'Regata',babylook:'Baby look',cropp:'Cropped',cropdragon:'Cropped dragão',topfaixa:'Faixa',halter:'Frente única',canelado:'Canelado',topsfc:'Top',cropjersey:'Cropped Brasil',cropverde:'Cropped moletom',decotev:'Decote V',tomara:'Tomara que caia',corset:'Corset',cortavento:'Corta-vento',cortaverde:'Corta-vento verde',jeansjk:'Jaqueta jeans',puffer:'Puffer',bomber:'Bomber',cargo:'Cargo',camo:'Camuflada',jeans:'Baggy',jogger:'Moletom',wide:'Wide leg',legging:'Legging',cargobege:'Cargo bege',sfc:'Shorts',saiap:'Mini saia',xadrez:'Xadrez',jeansmidi:'Midi jeans',longa:'Longa',saiacargo:'Cargo',shortsfc:'Shorts',shortjeans:'Jeans',ciclista:'Ciclista',shortmol:'Moletom',berm:'Cargo',bermbege:'Bege',jorts:'Jeans',vtee:'Camisetão',vgraf:'Grafite',slip:'Slip',longo:'Longo',vdecote:'Decotado',vjersey:'Brasil',vbege:'Moletom',calpreta:'Preta',calbranca:'Branca',calrosa:'Rosa',swirl:'Swirl',tsdp:'TSD',tsdg:'TSD gelo',b12:'Batalha',ratos:'Ratos',gorro:'Gorro',gshield:'Shield',ground:'Redondo',grect:'Quadrado',gcat:'Gatinho',gneon:'Espelhado',shoulder:'Shoulder',baguete:'Baguete',ecobag:'Ecobag',corrente:'Corrente',choker:'Choker',cinto:'Cinto',superstar:'Superstar',starline:'Starline',swirlsock:'Swirl',snkw:'Low',snkb:'Cano alto',snkg:'Skate',snkc:'Bege',snkchunky:'Chunky',slide:'Slide',havai:'Chinelo',sandp:'Plataforma',sandb:'Tiras'};
 ITEMS.forEach(function(it){if(NM[it.id])it.n=NM[it.id];});
@@ -1434,7 +1427,18 @@ var BOX={top:[70,110,160,250],coat:[50,100,200,260],bot:[70,250,160,320],dress:[
 function thumb(it){var S=2,t=mkC(300*S,620*S),tc=t[1],F=FIG[FA.sex];tc.imageSmoothingEnabled=true;tc.scale(S,S);SKC=SKINS[FA.skin];HC=HAIRS[FA.hair];BK=false;it.d(tc,F);
  var W=t[0].width,H=t[0].height,px=tc.getImageData(0,0,W,H).data,x0=W,y0=H,x1=-1,y1=-1;for(var y=0;y<H;y+=2)for(var x=0;x<W;x+=2)if(px[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
  var k=mkC(240,240),c=k[1];if(x1<0)return k[0];var bw=x1-x0+2,bh=y1-y0+2,s=Math.min(216/bw,216/bh,2.2);c.imageSmoothingEnabled=true;c.drawImage(t[0],x0,y0,bw,bh,120-bw*s/2,120-bh*s/2,bw*s,bh*s);return k[0];}
-function thumb3(it){if(!G3.ok||!window.F3)return null;var c=F3.ch[FA.sex];if(!c||!c.t||!F3.W[it.id])return null;var L=F3.build(c,it.id);
+function pantyIcon(col){/* calcinha lingerie vista de frente: tirinhas finas no quadril, cavada alta, frente pequena em tri\u00e2ngulo */var k=mkC(240,240),x=k[1];
+ function sh(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+[r,g,b].map(function(v){return Math.round(f>1?v+(255-v)*(f-1):Math.max(v*f,f*22));}).join(',')+')';}
+ function tri(){x.beginPath();x.moveTo(78,98);x.bezierCurveTo(98,94,142,94,162,98);x.bezierCurveTo(152,120,136,140,128,170);x.quadraticCurveTo(120,176,112,170);x.bezierCurveTo(104,140,88,120,78,98);x.closePath();}
+ x.lineCap='round';x.lineWidth=4.5;x.strokeStyle=sh(col,.8);x.beginPath();x.moveTo(79,98);x.bezierCurveTo(60,90,40,80,22,74);x.moveTo(161,98);x.bezierCurveTo(180,90,200,80,218,74);x.stroke();
+ x.lineWidth=1.5;x.strokeStyle='rgba(255,255,255,.22)';x.beginPath();x.moveTo(79,97);x.bezierCurveTo(60,89,40,79,22,73);x.moveTo(161,97);x.bezierCurveTo(180,89,200,79,218,73);x.stroke();
+ x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=10;x.shadowOffsetY=4;tri();x.fillStyle=col;x.fill();x.restore();
+ tri();x.save();x.clip();var g=x.createRadialGradient(118,112,4,120,120,70);g.addColorStop(0,sh(col,1.18));g.addColorStop(.55,sh(col,1));g.addColorStop(1,sh(col,.6));x.fillStyle=g;x.fillRect(0,0,240,240);
+ x.strokeStyle=sh(col,.62);x.lineWidth=3;x.beginPath();x.moveTo(78,98);x.bezierCurveTo(98,94,142,94,162,98);x.stroke();x.restore();
+ tri();x.strokeStyle=sh(col,.5);x.lineWidth=1.6;x.stroke();
+ x.fillStyle=sh(col,1.25);x.beginPath();x.arc(120,104,3,0,7);x.fill();return k[0];}
+function thumb3(it){if(!G3.ok||!window.F3)return null;var c=F3.ch[FA.sex];if(!c||!c.t||!F3.W[it.id])return null;var L=F3.build(c,it.id);if(F3.W[it.id].t==='shoe')L=L.filter(function(o){return o.sd!==-1;});
+ if(F3.W[it.id].t==='uw')return pantyIcon(F3.W[it.id].col);
  if(F3.W[it.id].t==='uw'&&c.uw){/* calcinha: mostra a própria peça 3D na cor escolhida */var uc=F3.lin(F3.W[it.id].col).map(function(v){return Math.max(v,.045);});L=[{mesh:c.uw[FA.sex==='w'?1:0],kind:2,cloth:uc,gloss:.5}];if(c.cordsB)L.push({mesh:c.cordsB,kind:1,tint:uc.map(function(v){return Math.max(v,.02);}),gloss:.4});}
  if(!L.length)return null;
  var mn=[9,9,9],mx=[-9,-9,-9];L.forEach(function(o){var C=o.mesh.cpu;if(!C)return;var p=C.pos,I=C.idx,K=C.k;for(var j=0;j<I.length;j++){var i=I[j];if(K&&K[i]<0)continue;i*=3;for(var k=0;k<3;k++){if(p[i+k]<mn[k])mn[k]=p[i+k];if(p[i+k]>mx[k])mx[k]=p[i+k];}}});
@@ -1443,7 +1447,7 @@ function thumb3(it){if(!G3.ok||!window.F3)return null;var c=F3.ch[FA.sex];if(!c|
 function cycle(n,i,d){return (i+d+n)%n;}
 function catItems(){return ITEMS.filter(function(it){return it.c===FA.cat&&it.s.indexOf(FA.sex)>=0;});}
 function curIdx(L){for(var i=0;i<L.length;i++)if(FA.look[L[i].l]===L[i].id)return i;return -1;}
-function setIdx(L,i){var cur=curIdx(L);if(cur>=0)delete FA.look[L[cur].l];if(i>=0){var it=L[i];FA.look[it.l]=it.id;if(it.l==='dress'){delete FA.look.top;delete FA.look.bot;}if(it.l==='top'||it.l==='bot')delete FA.look.dress;}}
+function setIdx(L,i){var cur=curIdx(L);if(cur>=0)delete FA.look[L[cur].l];if(i>=0){var it=L[i];FA.look[it.l]=it.id;if(it.l==='dress'){delete FA.look.top;delete FA.look.bot;}if(it.l==='top'||it.l==='bot')delete FA.look.dress;lyr(it);}}
 var SELS=[];
 function selRow(label,show,step){var r=document.createElement('div');r.className='sfxg__sel';
  r.innerHTML='<span class="sfxg__k">'+label+'</span><div class="sfxg__ab"><button type="button" class="sfxg__ar" aria-label="'+label+': anterior">‹</button><output aria-live="polite"></output><button type="button" class="sfxg__ar" aria-label="'+label+': próximo">›</button></div>';
@@ -1459,7 +1463,8 @@ function buildSels(){var w=$('.sfxg__sels');w.innerHTML='';SELS=[];
 }
 var THC={},WDO=false;
 function wdThumb(it){var k=FA.sex+it.id;if(THC[k])return THC[k];var t=thumb3(it);if(t){THC[k]=t;return t;}return thumb(it);}
-function wear(it){if(FA.look[it.l]===it.id){delete FA.look[it.l];return;}FA.look[it.l]=it.id;if(it.l==='dress'){delete FA.look.top;delete FA.look.bot;}if(it.l==='top'||it.l==='bot')delete FA.look.dress;}
+function lyr(it){/* jaqueta e moletom não vão juntos: a peça nova tira a outra */var t=FA.look.top&&byId(FA.look.top);if(it.l==='coat'&&t&&t.c==='moletons')delete FA.look.top;if(it.l==='top'&&it.c==='moletons')delete FA.look.coat;}
+function wear(it){if(FA.look[it.l]===it.id){delete FA.look[it.l];return;}FA.look[it.l]=it.id;if(it.l==='dress'){delete FA.look.top;delete FA.look.bot;}if(it.l==='top'||it.l==='bot')delete FA.look.dress;lyr(it);}
 function carousel(){var b=$('.sfxg__wbtn');b.setAttribute('aria-expanded',WDO?'true':'false');b.querySelector('span').textContent=WDO?'Fechar roupas':'Roupas';$('.sfxg__wd').classList.toggle('on',WDO);if(!WDO)return;
  var tb=$('.sfxg__tabs');tb.innerHTML='';CATS[FA.sex].forEach(function(c){var n=ITEMS.filter(function(it){return it.c===c[0]&&it.s.indexOf(FA.sex)>=0;}).length;if(!n)return;var e=document.createElement('button');e.type='button';e.className='sfxg__tab'+(c[0]===FA.cat?' on':'');e.setAttribute('role','tab');e.setAttribute('aria-selected',c[0]===FA.cat?'true':'false');e.textContent=c[1];e.addEventListener('click',function(){FA.cat=c[0];carousel();});tb.appendChild(e);});
  var gr=$('.sfxg__grid'),st=gr.scrollTop,same=gr.dataset.cat===FA.sex+FA.cat;gr.innerHTML='';gr.dataset.cat=FA.sex+FA.cat;catItems().forEach(function(it){var e=document.createElement('button');e.type='button';var on=FA.look[it.l]===it.id;e.className='sfxg__it'+(on?' on':'');e.setAttribute('aria-pressed',on?'true':'false');e.title=on?'Tirar':'Vestir';e.appendChild(wdThumb(it));var s=document.createElement('span');s.textContent=it.n;e.appendChild(s);e.addEventListener('click',function(){wear(it);faRefresh();});gr.appendChild(e);});gr.scrollTop=same?st:0;}
