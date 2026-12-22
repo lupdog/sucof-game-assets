@@ -306,7 +306,7 @@ var W={
  corrente:{t:'chain',col:'#c9ccd3'},choker:{t:'choker',col:'#111'},cinto:{t:'belt',col:'#151515'},
  /* hats */
  swirl:{t:'cap',col:'#141414',pr:'swirl',pw:.06},tsdp:{t:'cap',col:'#141414',pr:'tsdp',pw:.1},tsdg:{t:'cap',col:'#d6cdbb',pr:'tsdg',pw:.1},
- b12:{t:'cap',col:'#141414',pr:'b12',pw:.09},capS:{t:'cap',col:'#141414',sym:1,ink:WH,pw:.075},capfc:{t:'cap',col:'#141414',txt:'FULL|COFFEE',ink:WH,pw:.125},ratos:{t:'cap',col:'#141414',pr:'ratos',pw:.085},gorro:{t:'beanie',col:'#151515'},
+ b12:{t:'cap',col:'#141414',pr:'b12',pw:.09},capS:{t:'cap',col:'#141414',sym:1,ink:WH,pw:.075},ratos:{t:'cap',col:'#141414',pr:'ratos',pw:.085},gorro:{t:'beanie',col:'#151515'},
  /* glasses */
  gshield:{t:'eyes',kind:'shield',col:'#14141c',fr:'#111'},ground:{t:'eyes',kind:'round',col:'#2a1a0c',fr:'#c9a24a'},grect:{t:'eyes',kind:'rect',col:'#0c0c0c',fr:'#111'},
  gcat:{t:'eyes',kind:'cat',col:'#1a0f0f',fr:'#111'},gneon:{t:'eyes',kind:'shield',col:'#6ac2ff',fr:'#ccc',mir:1},
@@ -401,10 +401,12 @@ function smoothCloth(g,K,y0,y1,it){/* alisa a malha (ombros/costas): tira degrau
  g.cpu.pos=new Float32Array(P);g.cpu.nrm=N;g.pos=MHV.buf(P);g.nrm=MHV.buf(N);}
 function fixHood(c,g){/* moletom masculino: capuz menor e sem peito estufado */g._orig=Object.assign({},g,{cpu:Object.assign({},g.cpu)});var K=c.K,B=c.m.body.cpu.pos,P=Array.from(g.cpu.pos),i;function midZ(y0,ax){var lo=9,hi=-9;for(var q=0;q<B.length;q+=3)if(Math.abs(B[q+1]-y0)<.01&&Math.abs(B[q])<ax){lo=Math.min(lo,B[q+2]);hi=Math.max(hi,B[q+2]);}return [(lo+hi)/2,hi];}
  var NZ=midZ(K.neck-.03,.04)[0],CH=midZ(K.nip[1],.05),cz=CH[0],front=CH[1];
- var BU=[];for(i=0;i<B.length;i+=3)if(B[i+1]>K.neck-.22)BU.push(B[i],B[i+1],B[i+2]);function dB(x,y,z){var m=9;for(var q=0;q<BU.length;q+=3){var dx=BU[q]-x,dy=BU[q+1]-y,dz=BU[q+2]-z,d=dx*dx+dy*dy+dz*dz;if(d<m)m=d;}return Math.sqrt(m);}
- for(i=0;i<P.length;i+=3){var x=P[i],y=P[i+1],z=P[i+2];var wh=sstep(K.neck-.13,K.neck-.05,y);if(wh>0)wh*=sstep(.022,.045,dB(x,y,z));/* só o volume do capuz, não o tecido do ombro */var s=1-HOODK*wh;x*=s;z=NZ+(z-NZ)*s;if(y>K.neck-.06)y=K.neck-.06+(y-K.neck+.06)*(1-.35*wh);P[i+1]=y;
-  var wc=sstep(K.nip[1]-.13,K.nip[1]-.04,y)*sstep(K.neck-.05,K.nip[1]+.06,y)*sstep(.0,.04,z-cz);if(wc>0&&z>front){z=front+(z-front)*(1-.75*wc);}P[i]=x;P[i+2]=z;}
- g.cpu.pos=new Float32Array(P);g.pos=MHV.buf(P);}var HOODK=.42;
+ var BU=[];for(i=0;i<B.length;i+=3)if(B[i+1]>K.neck-.36)BU.push(B[i],B[i+1],B[i+2]);function dB(x,y,z){var m=9;for(var q=0;q<BU.length;q+=3){var dx=BU[q]-x,dy=BU[q+1]-y,dz=BU[q+2]-z,d=dx*dx+dy*dy+dz*dz;if(d<m)m=d;}return Math.sqrt(m);}
+ var BZm=midZ(K.neck-.04,.05),PZ=2*BZm[0]-BZm[1],PY=K.neck-.05;/* pivô: nuca */
+ for(i=0;i<P.length;i+=3){var x=P[i],y=P[i+1],z=P[i+2];var d0=dB(x,y,z),wh=sstep(.012,.04,d0)*(z>NZ?sstep(K.neck-.13,K.neck-.06,y):sstep(K.neck-.3,K.neck-.16,y));/* na frente só perto da gola: o peito não é capuz *//* só o capuz (longe do corpo), não o ombro */
+  if(wh>0){var s=1-HOODK*wh;x=x*s;y=PY+(y-PY)*s;z=PZ+(z-PZ)*s;P[i+1]=y;}
+  var wc=sstep(K.nip[1]-.13,K.nip[1]-.04,y)*sstep(K.neck-.05,K.nip[1]+.06,y)*sstep(.0,.04,z-cz);if(wc>0&&z>front&&d0>.024){var zn=front+(z-front)*(1-.75*wc);z=Math.max(zn,z-(d0-.022));}/* peito sem volume, sem encostar na pele */P[i]=x;P[i+2]=z;}
+ g.cpu.pos=new Float32Array(P);g.pos=MHV.buf(P);}var HOODK=.3;
 function meshBuild(c,id,o,mp){var K=c.K,g=c.cl[mp.k],out=[];if(mp.k==='hood'&&c.sex==='m'&&!g._fx){g._fx=1;fixHood(c,g);}
  if(o.t==='shoe')return c.cache[id]=sneaker3(c,id,o);
  var r={mesh:g,kind:2,cloth:lin(o.col),gloss:o.gloss==null?.18:o.gloss,pat:o.pat||0,patC:o.patC?lin(o.patC):null,nocull:1,cov:1,hide:g.hide,hk:id,off:(o.t==='top'||o.t==='coat')?.012:o.t==='bot'?.005:0};out.push(r);
