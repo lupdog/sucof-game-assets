@@ -175,6 +175,7 @@
 .sfxg-fp .sfxg__ch{width:clamp(84px,17cqw,190px);padding:4px 4px 8px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.62));border-color:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 14px 34px rgba(0,0,0,.6)}
 .sfxg-fp .sfxg__ch:hover,.sfxg-fp .sfxg__ch:focus-visible{border-color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.55))}
 .sfxg-fp .sfxg__ch canvas{aspect-ratio:3/4;image-rendering:auto}
+.sfxg__ch{position:relative}.sfxg__ch.sfxg-ld::after{content:'';position:absolute;left:50%;top:38%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sfxgSpin .8s linear infinite}@keyframes sfxgSpin{to{transform:rotate(360deg)}}
 .sfxg-fpk .sfxg__fa{display:block!important;position:fixed!important;left:-10000px!important;top:0!important;width:360px!important;visibility:hidden!important;pointer-events:none!important}
 .sfxg-fpk .sfxg__stage{width:360px!important;height:600px!important;max-height:none!important;aspect-ratio:auto!important}
 .sfxg-fpk .sfxg__panel{display:none!important}
@@ -1371,10 +1372,11 @@ function fpShot(b){var sex=b._sex,ch=F3.ch[sex];if(!ch||!ch.t)return false;var S
 function fpLoop(ts){if(state!=='fashionpick'){FP.run=false;return;}var dt=FP.last?Math.min(.05,(ts-FP.last)/1000):.016;FP.last=ts;
  $$('.sfxg__ch').forEach(function(b){if(!b._sex)return;var act=b.matches(':hover')||b.matches(':focus-visible'),a0=b._ang;
   if(act)b._ang+=dt*1.5;else{var tg=b._rest+Math.round((b._ang-b._rest)/(2*Math.PI))*2*Math.PI;b._ang+=(tg-b._ang)*Math.min(1,dt*3);}
-  if(!b._ok||Math.abs(b._ang-a0)>.001)b._ok=fpShot(b);});
+  if(!b._ok||Math.abs(b._ang-a0)>.001){b._ok=fpShot(b);if(b._ok)b.classList.remove('sfxg-ld');}});
  requestAnimationFrame(fpLoop);}
-function fp3d(){root.classList.add('sfxg-fpk');if(!g3init()){root.classList.remove('sfxg-fpk');return;}
- Promise.all([F3.load('m'),F3.load('w')]).then(function(){if(state!=='fashionpick')return;if(!FP.run){FP.run=true;FP.last=0;requestAnimationFrame(fpLoop);}}).catch(function(){});}
+function fp2d(){$$('.sfxg__ch').forEach(function(b){if(b._2d)b._2d();});}
+function fp3d(){root.classList.add('sfxg-fpk');if(!window.F3||!g3init()){root.classList.remove('sfxg-fpk');fp2d();return;}
+ Promise.all([F3.load('m'),F3.load('w')]).then(function(){if(state!=='fashionpick')return;if(!FP.run){FP.run=true;FP.last=0;requestAnimationFrame(fpLoop);}}).catch(fp2d);}
 
 var faT=0,faRun=false,imgVer=0;
 /* 2.5D: the look is drawn once from the front and once from the back; arms are separate layers that swing around the body */
@@ -1481,7 +1483,7 @@ function openFashion(){mode='fashion';state='fashionpick';box.style.display='';s
  pickUI('fashion');$('.sfxg__pk').textContent='Fashion · monte o look';
  var w=$('.sfxg__chars');w.innerHTML='';
  $('.sfxg__s-pick').classList.add('sfxg-fp');
- [['m','Ele'],['w','Ela']].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='sfxg__ch';var k=mkC(300,400);var c=k[1];c.imageSmoothingEnabled=true;b._sex=o[0];b._x=c;b._ang=o[0]==='m'?.38:-.38;b._rest=b._ang;b._ok=false;c.save();c.translate(150-300*.5/2,40);HC=HAIRS[o[0]==='w'?1:0];c.scale(GSX*.5,GSY*.5);c.translate(-150+150/GSX,0);drawLook(c,o[0],SKINS[1],{},0);c.restore();b.appendChild(k[0]);k[0].style.imageRendering='auto';b.insertAdjacentHTML('beforeend','<b>'+o[1]+'</b><small>Monte o look</small>');b.addEventListener('click',function(){startFashion(o[0]);});w.appendChild(b);});
+ [['m','Ele'],['w','Ela']].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='sfxg__ch';var k=mkC(300,400);var c=k[1];c.imageSmoothingEnabled=true;b._sex=o[0];b._x=c;b._ang=o[0]==='m'?.38:-.38;b._rest=b._ang;b._ok=false;b._2d=function(){if(b._ok)return;c.save();c.translate(150-300*.5/2,40);HC=HAIRS[o[0]==='w'?1:0];c.scale(GSX*.5,GSY*.5);c.translate(-150+150/GSX,0);drawLook(c,o[0],SKINS[1],{},0);c.restore();b.classList.remove('sfxg-ld');};/* sem o boneco antigo piscando: espera o 3D */if(window.F3)b.classList.add('sfxg-ld');else b._2d();b.appendChild(k[0]);k[0].style.imageRendering='auto';b.insertAdjacentHTML('beforeend','<b>'+o[1]+'</b><small>Monte o look</small>');b.addEventListener('click',function(){startFashion(o[0]);});w.appendChild(b);});
  fp3d();setTimeout(function(){var f=$('.sfxg__ch');if(f)f.focus({preventScroll:true});},60);
 }
 function startFashion(sex){root.classList.remove('sfxg-fpk');stop();setSex(sex);FA.ang=0;FA.vel=0;state='fashion';box.style.display='none';$('.sfxg__help').style.display='none';$('.sfxg__fa').classList.add('on');faRefresh();faStart();var r=root.getBoundingClientRect();if(r.top<0||r.top>200)window.scrollTo({top:scrollY+r.top-90,behavior:'smooth'});}
