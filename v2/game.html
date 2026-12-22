@@ -139,6 +139,32 @@
 @media (prefers-reduced-motion:reduce){.sfxg__cimg{animation:none}}
 @media (max-width:820px){.sfxg__fa{grid-template-columns:1fr}.sfxg__stage{max-height:62vh;width:auto;aspect-ratio:3/5;height:62vh}.sfxg__items{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
 @media (max-width:600px){.sfxg{padding:0 8px 50px}.sfxg__box{max-height:none;border-radius:10px}.sfxg__scr{gap:8px;padding:3%}.sfxg__ch small{display:none}}
+/* escolha de personagem: fundo mais escuro atras dos personagens */
+.sfxg__s-pick.sfxg-cp{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.9))}
+.sfxg-cp .sfxg__ch{background:rgba(6,6,8,.78);border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.sfxg-cp .sfxg__ch:hover,.sfxg-cp .sfxg__ch:focus-visible,.sfxg-cp .sfxg__ch.is-cur{background:rgba(22,22,26,.9);border-color:#fff}
+/* celular: um personagem por vez, com setas; no skate, seletor de modalidade */
+.sfxg-one{gap:6px!important;padding:8px 6px!important;justify-content:center}
+.sfxg-one .sfxg__t2,.sfxg-one.sfxg-sk .sfxg__pk{display:none}
+.sfxg-one .sfxg__pk{font-size:8px;letter-spacing:.3em}
+.sfxg-one .sfxg__back{position:absolute;left:8px;top:8px;padding:6px 10px;font-size:8px;letter-spacing:.14em;z-index:2}
+.sfxg__box:has(.sfxg-one.on) .sfxg__fs{left:auto!important;right:8px!important;top:8px!important;transform:none!important;translate:none!important;margin:0!important}
+.sfxgx-mod{display:flex;flex-direction:column;align-items:center;gap:3px}
+.sfxgx-k{font-size:7px;letter-spacing:.34em;padding-left:.34em;color:#a9a9a9;text-transform:uppercase}
+.sfxgx-row{display:flex;align-items:center;gap:6px}
+.sfxgx-v{min-width:92px;text-align:center;font:900 15px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.12em;padding-left:.12em;color:#fff;text-transform:uppercase}
+.sfxgx-a{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:400 18px/1 Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sfxgx-a:active{background:#fff;color:#111}
+.sfxgx-a--s{width:22px;height:22px;font-size:15px}
+.sfxgx-crow{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.sfxgx-crow .sfxgx-a{width:34px;height:34px;font-size:22px;flex:none}
+.sfxg-one .sfxg__chars{width:auto;flex-wrap:nowrap;touch-action:none}
+.sfxg-one .sfxg__ch{display:none;width:96px;padding:6px 6px 8px}
+.sfxg-one .sfxg__ch.is-cur{display:block;animation:sfxgx-in .26s cubic-bezier(.2,.8,.3,1)}
+.sfxg-one .sfxg__ch:hover{transform:none}
+.sfxg-one .sfxg__ch b{font-size:13px}
+@keyframes sfxgx-in{from{opacity:0;transform:translateX(calc(var(--sfxgx-d,1) * 26px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sfxg-one .sfxg__ch.is-cur{animation:none}}
 </style>
 <div id="sfxg" class="sfxg" aria-label="SUCOF Game">
  <div class="sfxg__box" tabindex="0">
@@ -250,7 +276,7 @@ var CH={
   {id:'lilfly',n:'Lil Fly',tag:'Street',board:'street',skin:'#6e4630',hair:'twists',hairC:'#121212',shirt:'#f0f0f0',logo:'#111',pants:'#1b1b1b',shoe:'#f2f2f2',deck:'#111',acc:{chain:1}},
   {id:'lucas',n:'Lucas Daniel',tag:'Street',board:'street',skin:'#c48c62',hair:'curly',hairC:'#3a2416',hat:'beanie',hatC:'#1d1d1d',shirt:'#59633f',logo:'#d9d2c0',pants:'#cdbd9d',shoe:'#202020',deck:'#d8b26a'},
   {id:'projdog',n:'Project Dog',tag:'Downhill',board:'downhill',skin:'#a86f4c',hair:'dreads',hairC:'#2a1c12',hat:'cap',hatC:'#262626',shirt:'#b3201e',logo:'#111',pants:'camo',shoe:'#121212',deck:'#111',acc:{chain:1,gloves:1}},
-  {id:'ramon',n:'Ramon Ostalácio',tag:'Downhill',board:'downhill',skin:'#d9a27a',hair:'short',hairC:'#4a3020',hat:'helmet',hatC:'#f4f4f4',shirt:'#151515',logo:'#f2f2f2',pants:'#2c2c2c',shoe:'#bdbdbd',deck:'#1d1d1d',acc:{gloves:1}}
+  {id:'ramon',n:'Ramon Hostalácio',tag:'Downhill',board:'downhill',skin:'#d9a27a',hair:'short',hairC:'#4a3020',hat:'helmet',hatC:'#f4f4f4',shirt:'#151515',logo:'#f2f2f2',pants:'#2c2c2c',shoe:'#bdbdbd',deck:'#1d1d1d',acc:{gloves:1}}
  ],
  music:[
   {id:'velh0te',n:'velh0te',tag:'Rap · Freestyle',skin:'#ecbc9c',hair:'short',hairC:'#c9a46a',hat:'cap',hatC:'#2b2f36',shirt:'#15213d',logo:'#f2f2f2',pants:'#7dff2e',shorts:1,shoe:'#141414',acc:{shades:1},hold:'mic'},
@@ -771,9 +797,52 @@ function pick(md){
  mode=md;state='pick';$('.sfxg__pk').textContent=md==='skate'?'Skate · pegue os troféus':'Music · pegue os CDs';
  var w=$('.sfxg__chars');w.innerHTML='';
  CH[md].forEach(function(ch){var b=document.createElement('button');b.type='button';b.className='sfxg__ch';var k=mkC(48,48);b.appendChild(k[0]);b.insertAdjacentHTML('beforeend','<b>'+ch.n+'</b><small>'+ch.tag+'</small>');b.setAttribute('aria-label','Jogar com '+ch.n);b._c=k[1];b._ch=ch;b.addEventListener('click',function(){begin(ch);});w.appendChild(b);});
- show('pick');setTimeout(function(){var f=$('.sfxg__ch');if(f)f.focus({preventScroll:true});},60);
+ show('pick');pickUI(md,w,CH[md]);setTimeout(function(){var f=$('.sfxg__ch.is-cur')||$('.sfxg__ch');if(f)f.focus({preventScroll:true});},60);
 }
-(function anim(){var bs=$$('.sfxg__ch');if(state==='pick')bs.forEach(function(b){var c=b._c;c.clearRect(0,0,48,48);R(c,0,40,48,8,'rgba(255,255,255,.06)');var hov=b.matches(':hover')||b===document.activeElement;drawChar(c,b._ch,24,40,1,tick+(hov?tick:0),b._ch.board?(hov?(b._ch.board==='downhill'?'tuck':'push'):'stand'):(hov?'walk':'stand'),b._ch.hold||null);});requestAnimationFrame(anim);})();
+(function anim(){var bs=$$('.sfxg__ch');if(state==='pick')bs.forEach(function(b){var c=b._c;c.clearRect(0,0,48,48);R(c,0,40,48,8,'rgba(255,255,255,.06)');var hov=b.matches(':hover')||b.matches(':focus-visible')||b.classList.contains('is-cur');drawChar(c,b._ch,24,40,1,tick+(hov?tick:0),b._ch.board?(hov?(b._ch.board==='downhill'?'tuck':'push'):'stand'):(hov?'walk':'stand'),b._ch.hold||null);});requestAnimationFrame(anim);})();
+/* escolha de personagem: no celular mostra um por vez, com setas, arrastar e rolagem; no skate, seletor de modalidade */
+var PKA=null;
+function pickUI(md,w,list){
+ var scr=scr0();if(!scr)return;
+ $$('.sfxgx-mod,.sfxgx-a--c',scr).forEach(function(e){e.remove();});
+ var row=$('.sfxgx-crow',scr);if(row){var ch=$('.sfxg__chars',row);if(ch)row.parentNode.insertBefore(ch,row);row.remove();}
+ scr.classList.remove('sfxg-cp','sfxg-one','sfxg-sk');PKA=null;
+ if(md==='fashion'||!w||!list)return;
+ PKA={md:md,w:w,list:list};
+ scr.classList.add('sfxg-cp');
+ var bs=$$('.sfxg__ch',w);bs.forEach(function(b){b.classList.remove('is-cur');});
+ if(box.clientWidth>=600||bs.length<2)return;
+ scr.classList.add('sfxg-one');
+ var n=bs.length,cur=0,mods=[],vo=null;
+ list.forEach(function(c){if(md==='skate'&&c.tag&&mods.indexOf(c.tag)<0)mods.push(c.tag);});
+ function arrow(cls,lab,t){var b=document.createElement('button');b.type='button';b.className='sfxgx-a '+cls;b.setAttribute('aria-label',lab);b.textContent=t;return b;}
+ if(mods.length>1){
+  scr.classList.add('sfxg-sk');
+  var m=document.createElement('div');m.className='sfxgx-mod';m.innerHTML='<span class="sfxgx-k">Modalidade</span>';
+  var r=document.createElement('div');r.className='sfxgx-row';vo=document.createElement('output');vo.className='sfxgx-v';vo.setAttribute('aria-live','polite');
+  var ma=arrow('sfxgx-a--s','Modalidade anterior','\u2039'),mb=arrow('sfxgx-a--s','Pr\u00f3xima modalidade','\u203a');
+  ma.addEventListener('click',function(){mod(-1);});mb.addEventListener('click',function(){mod(1);});
+  r.appendChild(ma);r.appendChild(vo);r.appendChild(mb);m.appendChild(r);scr.insertBefore(m,w);
+ }
+ var cr=document.createElement('div');cr.className='sfxgx-crow';w.parentNode.insertBefore(cr,w);
+ var pa=arrow('sfxgx-a--c','Personagem anterior','\u2039'),pb=arrow('sfxgx-a--c','Pr\u00f3ximo personagem','\u203a');
+ pa.addEventListener('click',function(){step(-1);});pb.addEventListener('click',function(){step(1);});
+ cr.appendChild(pa);cr.appendChild(w);cr.appendChild(pb);
+ function set(i,d){cur=(i%n+n)%n;bs.forEach(function(b,k){b.classList.toggle('is-cur',k===cur);});bs[cur].style.setProperty('--sfxgx-d',d<0?-1:1);if(vo)vo.textContent=list[cur].tag||'';}
+ function step(d){set(cur+d,d);}
+ function mod(d){var t=mods[(mods.indexOf(list[cur].tag)+d+mods.length)%mods.length];for(var k=0;k<n;k++)if(list[k].tag===t){set(k,d);return;}}
+ set(0,1);
+ var wl=0;scr.onwheel=function(e){if(!scr.classList.contains('sfxg-one'))return;var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();var t=Date.now();if(t-wl<380)return;wl=t;step(d>0?1:-1);};
+ var sx=0,sy=0,sw=false,blk=0;
+ w.ontouchstart=function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;sw=true;};
+ w.ontouchmove=function(e){if(sw)e.preventDefault();};
+ w.ontouchend=function(e){if(!sw)return;sw=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<28)return;blk=Date.now();step(Math.abs(dx)>Math.abs(dy)?(dx<0?1:-1):(dy<0?1:-1));};
+ if(!w.dataset.sfxgx){w.dataset.sfxgx=1;w.addEventListener('click',function(e){if(Date.now()-w._blk<400){e.preventDefault();e.stopPropagation();}},true);}
+ Object.defineProperty(w,'_blk',{configurable:true,get:function(){return blk;}});
+ scr.onkeydown=function(e){if(!scr.classList.contains('sfxg-one'))return;if(e.key==='ArrowRight'){step(1);e.preventDefault();}else if(e.key==='ArrowLeft'){step(-1);e.preventDefault();}else if(vo&&(e.key==='ArrowUp'||e.key==='ArrowDown')){mod(e.key==='ArrowDown'?1:-1);e.preventDefault();}};
+}
+function scr0(){return $('.sfxg__s-pick');}
+addEventListener('resize',function(){var scr=scr0();if(!PKA||!scr||!scr.classList.contains('on'))return;if((box.clientWidth<600)!==scr.classList.contains('sfxg-one'))pickUI(PKA.md,PKA.w,PKA.list);});
 function begin(ch){CHR=ch;phase=1;lives=3;coins=0;score=0;P=null;state='play';show(null);var ic=$('.sfxg__hi').getContext('2d');ic.clearRect(0,0,12,12);drawCollect(ic,6,6,0,mode);startPhase();box.focus({preventScroll:true});scrollBox();run();}
 function scrollBox(){var r=box.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight)window.scrollTo({top:scrollY+r.top-Math.max(70,(innerHeight-r.height)/2),behavior:'smooth'});}
 function ov(k,t,stat,btns){$('.sfxg__ok').textContent=k;$('.sfxg__ot').textContent=t;$('.sfxg__os').innerHTML=stat||'';var b=$('.sfxg__ob');b.innerHTML='';btns.forEach(function(x,i){var e=document.createElement('button');e.type='button';e.className='sfxg__btn'+(i?' sfxg__btn--g':'');e.textContent=x[0];e.addEventListener('click',x[1]);b.appendChild(e);});show('ov');setTimeout(function(){var f=b.firstChild;if(f)f.focus({preventScroll:true});},60);}
@@ -1222,7 +1291,7 @@ var faRT=0;ONIMG.push(function(){imgVer++;THC={};if(window.F3)F3.clear();if(stat
 function setSex(sex){FA.sex=sex;FA.look={};FA.hair=sex==='w'?1:0;FA.cat=CATS[sex][0][0];buildSels();}
 function openFashion(){mode='fashion';state='fashionpick';box.style.display='';show('pick');
  Object.keys(PR).forEach(function(k){img(PR[k][0]);});
- $('.sfxg__pk').textContent='Fashion · monte o look';
+ pickUI('fashion');$('.sfxg__pk').textContent='Fashion · monte o look';
  var w=$('.sfxg__chars');w.innerHTML='';
  [['m','Ele'],['w','Ela']].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='sfxg__ch';var k=mkC(300,300);var c=k[1];c.imageSmoothingEnabled=true;c.translate(150-300*.5/2,8);HC=HAIRS[o[0]==='w'?1:0];c.scale(GSX*.5,GSY*.5);c.translate(-150+150/GSX,0);drawLook(c,o[0],SKINS[1],{},0);b.appendChild(k[0]);k[0].style.imageRendering='auto';b.insertAdjacentHTML('beforeend','<b>'+o[1]+'</b><small>Monte o look</small>');b.addEventListener('click',function(){startFashion(o[0]);});w.appendChild(b);});
  setTimeout(function(){var f=$('.sfxg__ch');if(f)f.focus({preventScroll:true});},60);
