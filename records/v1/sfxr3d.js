@@ -20,19 +20,20 @@ function sfxr3d(stg,card,flo,B,red){
   gl.uniform3fv(L.lo,g.h.lo);gl.uniform3f(L.cen,g.c[0],cy,g.c[2]);gl.uniform1f(L.s,g.h.s);gl.uniform1f(L.a,ang*Math.PI/180);gl.uniform1f(L.us,g.h.us);gl.uniform2fv(L.ul,g.h.ul);gl.uniform1f(L.asp,asp);gl.uniform1f(L.fit,fit);gl.uniform1f(L.al,al);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,g.N);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,g.T);gl.bindVertexArray(g.v);gl.drawElements(gl.TRIANGLES,g.m,gl.UNSIGNED_INT,0);}
  function tick(n){var dt=Math.min(.05,(n-last)/1000||.016);last=n;al=Math.min(1,al+dt*4);
-  if(drag){}else if(hov){vel+=((red?0:dir*110)-vel)*Math.min(1,dt*3);ang+=vel*dt;}
+  if(drag){}else if(hov){vel+=((red?0:dir*165)-vel)*Math.min(1,dt*4.5);ang+=vel*dt;}
   else if(idle>0){idle-=dt;vel*=Math.exp(-dt*1.6);ang+=vel*dt;}
+  else if(!red){vel+=(dir*45-vel)*Math.min(1,dt*2);ang+=vel*dt;} /* gira sozinho, devagar */
   else{var e=Math.round(ang/360)*360-ang;vel+=(e*14-vel*7)*dt;ang+=vel*dt;}
-  draw();var rest=!drag&&!hov&&idle<=0&&al>=1&&Math.abs(vel)<.3&&Math.abs(ang-Math.round(ang/360)*360)<.05;if(rest||!vis){if(rest){ang=0;vel=0;draw();}run=false;}else requestAnimationFrame(tick);}
+  draw();var rest=red&&!drag&&!hov&&idle<=0&&al>=1&&Math.abs(vel)<.3&&Math.abs(ang-Math.round(ang/360)*360)<.05;if(rest||!vis){if(rest){ang=0;vel=0;draw();}run=false;}else requestAnimationFrame(tick);}
  function go(){if(!run&&vis&&!dead){run=true;last=performance.now();requestAnimationFrame(tick);}}
  stg.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;hov=true;lx=e.clientX;go();});
  stg.addEventListener('pointerleave',function(e){if(e.pointerType==='touch')return;hov=false;go();});
  stg.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;drag=true;lx=e.clientX;lt=performance.now();vel=0;go();});
- window.addEventListener('pointermove',function(e){if(e.pointerType==='touch'){if(!drag)return;var n=performance.now(),d=(e.clientX-lx)*.8;ang+=d;vel=vel*.6+.4*d/Math.max(.008,(n-lt)/1000);lx=e.clientX;lt=n;}else if(hov){var x=e.clientX-lx;if(Math.abs(x)>3){dir=x>0?1:-1;lx=e.clientX;}if(red)ang+=x*.5;}},{passive:true});
- ['pointerup','pointercancel'].forEach(function(k){window.addEventListener(k,function(e){if(!drag||e.pointerType!=='touch')return;drag=false;vel=Math.max(-600,Math.min(600,vel));idle=2.2;go();});});
+ window.addEventListener('pointermove',function(e){if(e.pointerType==='touch'){if(!drag)return;var n=performance.now(),d=(e.clientX-lx)*1.1;ang+=d;vel=vel*.6+.4*d/Math.max(.008,(n-lt)/1000);lx=e.clientX;lt=n;}else if(hov){var x=e.clientX-lx;if(Math.abs(x)>3){dir=x>0?1:-1;lx=e.clientX;}if(red)ang+=x*.5;else vel=Math.max(-420,Math.min(420,vel+x*2.2));}},{passive:true});
+ ['pointerup','pointercancel'].forEach(function(k){window.addEventListener(k,function(e){if(!drag||e.pointerType!=='touch')return;drag=false;vel=Math.max(-800,Math.min(800,vel));if(Math.abs(vel)>20)dir=vel>0?1:-1;idle=1.6;go();});});
  window.addEventListener('resize',function(){if(!run)draw();});
  if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting;go();}).observe(stg);
  cv.addEventListener('webglcontextlost',function(){dead=true;stg.classList.remove('is-3d');cv.style.display='none';});
- return{show:function(id){want=id;stg.classList.add('is-3d');cur=null;draw();load(id).then(function(g){if(want!==id||dead)return;cur=g;al=0;ang=0;vel=0;idle=0;if(!red&&!(window.matchMedia&&matchMedia('(hover:hover)').matches))ang=-359;go();}).catch(function(){delete C[id];if(want===id)stg.classList.remove('is-3d');});},
+ return{show:function(id){want=id;stg.classList.add('is-3d');cur=null;draw();load(id).then(function(g){if(want!==id||dead)return;cur=g;al=0;ang=0;vel=0;idle=0;go();}).catch(function(){delete C[id];if(want===id)stg.classList.remove('is-3d');});},
   pre:function(id){load(id).catch(function(){delete C[id];});},dbg:function(a){if(a===undefined)return[Math.round(ang*10)/10,Math.round(vel),run,!!cur];ang=a;al=1;draw();return cur&&{R:cur.R,Y:cur.Y};}};
 }
