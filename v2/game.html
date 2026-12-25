@@ -272,6 +272,7 @@
 @container (max-width:600px){.sfxg__mode,.sfxg-cp .sfxg__ch{border-radius:6px}.sfxg__mode.cur::after{border-radius:4px;padding:1.6cqw 4cqw}.sfxg__mode[data-mode=moto] .sfxg__em{width:19cqw;height:14cqw}}
 /* joia da antena inteira acima da moldura */
 .sfxg__ant{top:calc(clamp(42px,9vw,112px) - clamp(38px,8.2vw,96px));translate:0 -.4cqw}
+.sfxg__scr:not(.on) *,.sfxg__scr:not(.on) *::before,.sfxg__scr:not(.on) *::after{animation:none!important}.sfxg-joga .sfx3s__r,.sfxg-joga .sfx-marquee__track{animation-play-state:paused!important}
 .sfxg-off *,.sfxg-off *::before,.sfxg-off *::after{animation-play-state:paused!important}
 </style>
 <div id="sfxg" class="sfxg" aria-label="SUCOF Game Station">
@@ -1329,7 +1330,7 @@ function tvDraw(){var b=$('.sfxg__tvb'),s=$('.sfxg__case'),w=b.offsetWidth,h=b.o
 
 /* ---------------- screens ---------------- */
 var scr={menu:$('.sfxg__s-menu'),pick:$('.sfxg__s-pick'),ov:$('.sfxg__s-ov')};
-function show(s){Object.keys(scr).forEach(function(k){scr[k].classList.toggle('on',k===s);});$('.sfxg__hud').classList.toggle('on',!s||s==='ov');$('.sfxg__pad').classList.toggle('on',!s);}
+function show(s){Object.keys(scr).forEach(function(k){scr[k].classList.toggle('on',k===s);});$('.sfxg__hud').classList.toggle('on',!s||s==='ov');$('.sfxg__pad').classList.toggle('on',!s);document.documentElement.classList.toggle('sfxg-joga',!s);}
 var lastMode='skate';function toMenu(){xOff();root.classList.remove('sfxg-fpk');lastMode=mode==='fashion'||state==='fashion'||state==='fashionpick'?'fashion':(mode||'skate');state='menu';mode=mode==='fashion'?'skate':(mode||'skate');show('menu');$('.sfxg__fa').classList.remove('on');tvE.style.display='';$('.sfxg__help').style.display='';run();MI=Math.max(0,MODES.map(function(b){return b.dataset.mode;}).indexOf(lastMode||'skate'));mLay();setTimeout(function(){var b=MODES[MI];if(b&&document.activeElement&&root.contains(document.activeElement))b.focus();},50);}
 function pick(md){
  xOff();mode=md;state='pick';$('.sfxg__pk').textContent=md==='moto'?'Motocross · encaixe os pulos':md==='skate'?'Skate · pegue os troféus':'Music · pegue os CDs';
